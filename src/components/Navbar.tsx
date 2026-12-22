@@ -11,6 +11,46 @@ interface NavbarProps {
   whatsappMessage: string;
 }
 
+function FlagIndonesia({ className = 'w-4 h-[11px]' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      aria-hidden="true"
+      className={`${className} rounded-[2px] overflow-hidden shrink-0 ring-1 ring-inset ring-black/15`}
+    >
+      <rect width="24" height="8" y="0" fill="#CE1126" />
+      <rect width="24" height="8" y="8" fill="#FFFFFF" />
+    </svg>
+  );
+}
+
+function FlagUK({ className = 'w-4 h-[11px]' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      aria-hidden="true"
+      className={`${className} rounded-[2px] overflow-hidden shrink-0 ring-1 ring-inset ring-black/15`}
+    >
+      <rect width="24" height="16" fill="#012169" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#FFFFFF" strokeWidth="3.2" />
+      <path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" strokeWidth="1.6" />
+      <path d="M12 0V16M0 8H24" stroke="#FFFFFF" strokeWidth="5.2" />
+      <path d="M12 0V16M0 8H24" stroke="#C8102E" strokeWidth="3.2" />
+    </svg>
+  );
+}
+
+interface LanguageOption {
+  code: Language;
+  label: string;
+  ariaLabel: string;
+}
+
+const LANGUAGE_OPTIONS: LanguageOption[] = [
+  { code: 'id', label: 'Indonesia', ariaLabel: 'Bahasa Indonesia' },
+  { code: 'en', label: 'Inggris', ariaLabel: 'Bahasa Inggris' },
+];
+
 export function Navbar({
   lang,
   onToggleLang,
@@ -40,7 +80,7 @@ export function Navbar({
           : 'bg-white border-[#E5EAF0]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 xl:gap-4">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#home"
@@ -55,13 +95,13 @@ export function Navbar({
         {/* Zone 2: Clean single-line text navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-6"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-4"
         >
           {content.items.map((item) => (
             <a
               key={item.id}
               href={item.href}
-              className="text-sm font-medium text-[#172B3A]/80 hover:text-[#0B2545] relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-[#13A89E] hover:after:w-full after:transition-all after:duration-200"
+              className="text-[13px] xl:text-sm font-medium text-[#172B3A]/80 hover:text-[#0B2545] relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-[#13A89E] hover:after:w-full after:transition-all after:duration-200"
             >
               {item.label}
             </a>
@@ -69,36 +109,36 @@ export function Navbar({
         </nav>
 
         {/* Zone 3: Language Switcher & Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <div
             role="group"
-            aria-label="Language selector"
-            className="inline-flex items-center p-0.5 rounded-lg bg-[#F5F8FA] border border-[#E5EAF0]"
+            aria-label={lang === 'id' ? 'Pilihan bahasa' : 'Language selector'}
+            className="inline-flex items-center p-0.5 rounded-lg bg-[#F5F8FA] border border-[#E5EAF0] shrink-0"
           >
-            <button
-              type="button"
-              onClick={() => onToggleLang('id')}
-              aria-pressed={lang === 'id'}
-              className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap cursor-pointer ${
-                lang === 'id'
-                  ? 'bg-[#0B2545] text-white'
-                  : 'text-[#64748B] hover:text-[#0B2545]'
-              }`}
-            >
-              ID
-            </button>
-            <button
-              type="button"
-              onClick={() => onToggleLang('en')}
-              aria-pressed={lang === 'en'}
-              className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap cursor-pointer ${
-                lang === 'en'
-                  ? 'bg-[#0B2545] text-white'
-                  : 'text-[#64748B] hover:text-[#0B2545]'
-              }`}
-            >
-              EN
-            </button>
+            {LANGUAGE_OPTIONS.map((option) => {
+              const isActive = lang === option.code;
+              return (
+                <button
+                  key={option.code}
+                  type="button"
+                  onClick={() => onToggleLang(option.code)}
+                  aria-pressed={isActive}
+                  aria-label={option.ariaLabel}
+                  title={option.label}
+                  className={`inline-flex items-center justify-center min-w-[34px] min-h-[30px] px-2 py-1 rounded-md transition-colors duration-150 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13A89E] ${
+                    isActive
+                      ? 'bg-[#0B2545] shadow-xs'
+                      : 'opacity-70 hover:opacity-100 hover:bg-white/70'
+                  }`}
+                >
+                  {option.code === 'id' ? (
+                    <FlagIndonesia className="w-5 h-[14px]" />
+                  ) : (
+                    <FlagUK className="w-5 h-[14px]" />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
           <WhatsAppCta
@@ -136,6 +176,38 @@ export function Navbar({
               </a>
             ))}
           </nav>
+
+          <div
+            role="group"
+            aria-label={lang === 'id' ? 'Pilihan bahasa' : 'Language selector'}
+            className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F5F8FA] border border-[#E5EAF0] mb-3"
+          >
+            {LANGUAGE_OPTIONS.map((option) => {
+              const isActive = lang === option.code;
+              return (
+                <button
+                  key={option.code}
+                  type="button"
+                  onClick={() => onToggleLang(option.code)}
+                  aria-pressed={isActive}
+                  aria-label={option.ariaLabel}
+                  title={option.label}
+                  className={`inline-flex items-center justify-center min-w-[44px] min-h-[36px] px-3 py-1.5 rounded-md transition-colors duration-150 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13A89E] ${
+                    isActive
+                      ? 'bg-[#0B2545] shadow-xs'
+                      : 'opacity-70 hover:opacity-100 hover:bg-white/70'
+                  }`}
+                >
+                  {option.code === 'id' ? (
+                    <FlagIndonesia className="w-6 h-4" />
+                  ) : (
+                    <FlagUK className="w-6 h-4" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="pt-3 border-t border-[#E5EAF0] flex items-center justify-between gap-3">
             <WhatsAppCta
               label={content.connectCta}
