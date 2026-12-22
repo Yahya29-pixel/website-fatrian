@@ -87,10 +87,10 @@ export function AboutAndVisionSection({
             </h2>
           </div>
 
-          <div className="mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            {/* Abstract Water Security Visual */}
-            <div className="lg:col-span-5 flex flex-col">
-              <div className="relative flex-1 min-h-[280px] rounded-2xl overflow-hidden border border-[#E5EAF0] bg-[#F5F8FA]">
+          <div className="mt-10 lg:mt-12 space-y-8">
+            {/* Full Landscape Water Security Visual (uncropped) */}
+            <div>
+              <div className="relative w-full rounded-2xl overflow-hidden border border-[#E5EAF0] bg-[#F5F8FA]">
                 {!imgError ? (
                   <img
                     src={SITE_CONFIG.assets.visionIllustrationUrl}
@@ -98,10 +98,10 @@ export function AboutAndVisionSection({
                     loading="lazy"
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
-                    className="w-full h-full object-cover"
+                    className="w-full h-auto block"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center p-8 bg-gradient-to-br from-[#0B2545] to-[#13A89E]/40 text-white text-center">
+                  <div className="w-full aspect-[3/2] flex items-center justify-center p-8 bg-gradient-to-br from-[#0B2545] to-[#13A89E]/40 text-white text-center">
                     <span className="font-[family-name:var(--font-display)] text-lg font-semibold">
                       {visionMission.visualCaption}
                     </span>
@@ -114,8 +114,8 @@ export function AboutAndVisionSection({
             </div>
 
             {/* Vision & Mission Editorial Statement */}
-            <div className="lg:col-span-7 flex flex-col justify-between gap-8">
-              <div className="bg-[#0B2545] text-white rounded-2xl p-6 sm:p-8 lg:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+              <div className="lg:col-span-5 bg-[#0B2545] text-white rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
                 <p className="text-xs font-semibold tracking-wide text-[#5EEAD4]">
                   {visionMission.visionLabel}
                 </p>
@@ -124,7 +124,7 @@ export function AboutAndVisionSection({
                 </blockquote>
               </div>
 
-              <div className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8">
+              <div className="lg:col-span-7 bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
                 <p className="text-xs font-semibold tracking-wide text-[#0B7A72] mb-5">
                   {visionMission.missionLabel}
                 </p>

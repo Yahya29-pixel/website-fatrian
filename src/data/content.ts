@@ -75,6 +75,7 @@ export interface TestimonialItem {
   author: string;
   role: string;
   organization?: string;
+  avatarUrl?: string;
   paragraphs: string[];
   featured?: boolean;
 }
@@ -607,6 +608,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           author: 'Dewi Fadhilah Soemanegara',
           role: 'Founder',
           organization: 'Aksa Academy Indonesia',
+          avatarUrl: '/assets/aistudio/image_34728631.png',
           featured: true,
           paragraphs: [
             'Working with Fatrian Rusydy on the Aksa Academy x The Srikandi Active webinar project has been such a rewarding experience. From the very start, it was clear that he’s not just an expert in commercial and engineering, but also someone who genuinely cares about sharing knowledge and empowering others.',
@@ -621,6 +623,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           author: 'Sampaguita Lamiran',
           role: 'Founder',
           organization: 'The Srikandi Active',
+          avatarUrl: '/assets/aistudio/image_14948eef.png',
           featured: true,
           paragraphs: [
             'Pak Fatrian’s kinesthetic learning style and quick adaptability helped him build confidence in elevating his personal brand. His thirst for growth—while staying grounded—allowed him to expand with clarity and purpose.',
@@ -636,6 +639,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           author: 'Delroy Hector',
           role: 'Commercial Director Caribbean',
           organization: 'Veolia Water Tech',
+          avatarUrl: '/assets/aistudio/image_3708f2d5.png',
           paragraphs: [
             'Fatrian, is a real asset in any business. He is both customer and commercially focused and drives results. He is also very personable and a pleasure to work with. To drive and support growth in Water and Waste Water treatment he pro-actively sought customer, colleague, channel partners and market feedback, using this to partner with Sales Leadership, Commercial Engineering, Regional and Global Business Leaders to: develop, deliver and promote profitable propositions and enhance both the customer and business growth through a period of significant market and brand growth.',
           ],
@@ -645,6 +649,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           category: 'Rekan Praktisi Teknologi Air',
           author: 'Pramudito A. W.',
           role: 'Water & Process Liquid Purification and Separation Enthusiast | Membrane (UF, NF, RO) & Ion Exchange Resin Technology',
+          avatarUrl: '/assets/aistudio/image_4fa371bb.png',
           paragraphs: [
             'Fatrian is a hard worker with high determination. He can think strategically, act technically, open minded, and has a good communication skills. He can work as a team as well as a leader. I believe that he will always do the best for both his career & life.',
           ],
@@ -655,6 +660,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           author: 'Jason Haase',
           role: 'Filters & Spiral Wound Membranes Global Product Line Director',
           organization: 'Veolia',
+          avatarUrl: '/assets/aistudio/image_7e726aa0.png',
           paragraphs: [
             'Fatrian was a strong part of the SUEZ team in the time I worked with him - greatly appreciated his consistent professionalism, work ethic, and ability to learn quickly!',
           ],
@@ -1161,6 +1167,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           author: 'Dewi Fadhilah Soemanegara',
           role: 'Founder',
           organization: 'Aksa Academy Indonesia',
+          avatarUrl: '/assets/aistudio/image_34728631.png',
           featured: true,
           paragraphs: [
             'Working with Fatrian Rusydy on the Aksa Academy x The Srikandi Active webinar project has been such a rewarding experience. From the very start, it was clear that he’s not just an expert in commercial and engineering, but also someone who genuinely cares about sharing knowledge and empowering others.',
@@ -1175,6 +1182,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           author: 'Sampaguita Lamiran',
           role: 'Founder',
           organization: 'The Srikandi Active',
+          avatarUrl: '/assets/aistudio/image_14948eef.png',
           featured: true,
           paragraphs: [
             'Pak Fatrian’s kinesthetic learning style and quick adaptability helped him build confidence in elevating his personal brand. His thirst for growth—while staying grounded—allowed him to expand with clarity and purpose.',
@@ -1190,6 +1198,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           author: 'Delroy Hector',
           role: 'Commercial Director Caribbean',
           organization: 'Veolia Water Tech',
+          avatarUrl: '/assets/aistudio/image_3708f2d5.png',
           paragraphs: [
             'Fatrian, is a real asset in any business. He is both customer and commercially focused and drives results. He is also very personable and a pleasure to work with. To drive and support growth in Water and Waste Water treatment he pro-actively sought customer, colleague, channel partners and market feedback, using this to partner with Sales Leadership, Commercial Engineering, Regional and Global Business Leaders to: develop, deliver and promote profitable propositions and enhance both the customer and business growth through a period of significant market and brand growth.',
           ],
@@ -1199,6 +1208,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           category: 'Water Technology Practitioner Peer',
           author: 'Pramudito A. W.',
           role: 'Water & Process Liquid Purification and Separation Enthusiast | Membrane (UF, NF, RO) & Ion Exchange Resin Technology',
+          avatarUrl: '/assets/aistudio/image_4fa371bb.png',
           paragraphs: [
             'Fatrian is a hard worker with high determination. He can think strategically, act technically, open minded, and has a good communication skills. He can work as a team as well as a leader. I believe that he will always do the best for both his career & life.',
           ],
@@ -1209,6 +1219,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           author: 'Jason Haase',
           role: 'Filters & Spiral Wound Membranes Global Product Line Director',
           organization: 'Veolia',
+          avatarUrl: '/assets/aistudio/image_7e726aa0.png',
           paragraphs: [
             'Fatrian was a strong part of the SUEZ team in the time I worked with him - greatly appreciated his consistent professionalism, work ethic, and ability to learn quickly!',
           ],

@@ -14,6 +14,8 @@ export const SITE_CONFIG = {
     whatsappNumber: '628119932859',
     whatsappDisplay: '0811-9932-859',
     linkedinUrl: 'https://www.linkedin.com/in/fatrian-rubiansyah-rusydy/',
+    linkedinArticlesUrl:
+      'https://www.linkedin.com/in/fatrian-rubiansyah-rusydy/recent-activity/articles/',
     instagramUrl: 'https://www.instagram.com/fatrian.rusydy/',
     facebookUrl: 'https://www.facebook.com/fatrian.rusydy/',
     idwaUrl: 'https://idwa.or.id/',
@@ -22,8 +24,9 @@ export const SITE_CONFIG = {
   },
   assets: {
     /** Uploaded official executive portrait of Fatrian Rusydy */
-    portraitUrl: '/assets/aistudio/image_752bbeaa.png' as string | null,
-    visionIllustrationUrl: '/src/assets/images/vision_water_security_1797305907204.jpg',
+    portraitUrl: '/assets/aistudio/image_b40ce9f7.png' as string | null,
+    /** Uploaded banner visual for Arah Kontribusi untuk Ketahanan Air Indonesia */
+    visionIllustrationUrl: '/assets/aistudio/image_b9d04449.png',
     /** Replace with real event photo from Water Indonesia 2025 once uploaded */
     waterIndonesia2025Url: '/src/assets/images/conference_forum_stage_1797305907560.jpg',
     /** Replace with real IdWA activity documentation once uploaded */

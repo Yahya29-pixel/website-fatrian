@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowUpRight, BookOpen, Quote } from 'lucide-react';
 import { ContentDictionary } from '../data/content';
 import { SITE_CONFIG } from '../data/siteConfig';
@@ -11,6 +12,8 @@ export function TestimonialsAndInsightsSection({
   testimonials,
   insights,
 }: TestimonialsAndInsightsSectionProps) {
+  const [failedAvatars, setFailedAvatars] = useState<Record<string, boolean>>({});
+
   return (
     <>
       {/* TESTIMONIALS SECTION */}
@@ -58,19 +61,33 @@ export function TestimonialsAndInsightsSection({
                   </blockquote>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-[#E5EAF0]">
-                  <p className="font-[family-name:var(--font-display)] text-base font-bold text-[#0B2545]">
-                    {item.author}
-                  </p>
-                  <p className="mt-0.5 text-xs sm:text-sm font-medium text-[#172B3A] leading-relaxed">
-                    {item.role}
-                    {item.organization && (
-                      <>
-                        <span aria-hidden="true"> · </span>
-                        <span className="text-[#64748B]">{item.organization}</span>
-                      </>
-                    )}
-                  </p>
+                <div className="mt-6 pt-5 border-t border-[#E5EAF0] flex items-center gap-3.5">
+                  {item.avatarUrl && !failedAvatars[item.id] && (
+                    <img
+                      src={item.avatarUrl}
+                      alt={item.author}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedAvatars((prev) => ({ ...prev, [item.id]: true }))
+                      }
+                      className="w-12 h-12 rounded-full object-cover object-center shrink-0 border border-[#E5EAF0] bg-white"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-[family-name:var(--font-display)] text-base font-bold text-[#0B2545]">
+                      {item.author}
+                    </p>
+                    <p className="mt-0.5 text-xs sm:text-sm font-medium text-[#172B3A] leading-relaxed">
+                      {item.role}
+                      {item.organization && (
+                        <>
+                          <span aria-hidden="true"> · </span>
+                          <span className="text-[#64748B]">{item.organization}</span>
+                        </>
+                      )}
+                    </p>
+                  </div>
                 </div>
               </article>
             );
@@ -126,7 +143,7 @@ export function TestimonialsAndInsightsSection({
               </p>
             </div>
             <a
-              href={SITE_CONFIG.contact.linkedinUrl}
+              href={SITE_CONFIG.contact.linkedinArticlesUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#13A89E] text-white font-semibold text-sm hover:bg-[#16BFB4] transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
@@ -160,7 +177,7 @@ export function TestimonialsAndInsightsSection({
 
                 <div className="mt-6 pt-4 border-t border-[#E5EAF0]">
                   <a
-                    href={SITE_CONFIG.contact.linkedinUrl}
+                    href={SITE_CONFIG.contact.linkedinArticlesUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B2545] hover:text-[#0B7A72] transition-colors"
