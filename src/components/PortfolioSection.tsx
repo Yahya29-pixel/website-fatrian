@@ -54,8 +54,8 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
 
   return (
     <section
-      id="portfolio"
-      className="bg-white border-b border-[#E5EAF0] py-16 sm:py-20 lg:py-24"
+      id="projects"
+      className="bg-[#F5F8FA] border-b border-[#E5EAF0] py-16 sm:py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -72,7 +72,7 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
           <div
             role="group"
             aria-label="Portfolio filter"
-            className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#F5F8FA] border border-[#E5EAF0] self-start lg:self-auto overflow-x-auto max-w-full"
+            className="inline-flex items-center gap-1 p-1 rounded-xl bg-white border border-[#E5EAF0] self-start lg:self-auto overflow-x-auto max-w-full"
           >
             {content.filters.map((tab) => (
               <button
@@ -114,7 +114,7 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
           {visibleItems.map((item, idx) => (
             <article
               key={item.id}
-              className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl overflow-hidden flex flex-col justify-between group"
+              className="bg-white border border-[#E5EAF0] rounded-2xl overflow-hidden flex flex-col justify-between group"
             >
               <div>
                 <button

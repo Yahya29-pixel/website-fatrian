@@ -1,9 +1,11 @@
 export type Language = 'id' | 'en';
+export type PageRoute = 'home' | 'about';
 
 export interface NavItem {
   id: string;
   label: string;
-  href: string;
+  target: 'home' | 'about';
+  sectionId?: string;
 }
 
 export interface HighlightMetric {
@@ -12,20 +14,26 @@ export interface HighlightMetric {
   context: string;
 }
 
-export interface ServiceItem {
+export interface CredibilityLogoItem {
+  key: 'nira' | 'idwa' | 'gradiant' | 'suez' | 'gewater' | 'tetrapak' | 'nalco' | 'itb' | 'uopeople';
+  label: string;
+  kind: 'company' | 'institution';
+}
+
+export interface ProductItem {
   id: string;
-  index: string;
-  category: string;
+  level: 'Free' | 'Entry' | 'Individual' | 'Premium' | 'Corporate';
+  levelLabel: string;
   title: string;
   subtitle: string;
   description: string;
-  topics?: string[];
-  duration?: string;
+  format?: string;
+  highlights?: string[];
   priceLabel: string;
   priceValue: string;
   ctaLabel: string;
   whatsappMessage: string;
-  isCommunity?: boolean;
+  featured?: boolean;
 }
 
 export interface CareerEntry {
@@ -93,42 +101,157 @@ export interface ContentDictionary {
   meta: {
     langName: string;
     title: string;
+    aboutTitle: string;
   };
   nav: {
     items: NavItem[];
+    drawerExtraItems: NavItem[];
     connectCta: string;
     openMenuLabel: string;
     closeMenuLabel: string;
   };
   hero: {
-    eyebrow: string;
+    persona: string;
+    authority: string;
     name: string;
-    positioning: string;
     tagline: string;
-    quote: string;
+    mission: string;
     roles: string[];
     primaryCta: string;
-    primaryCtaMessage: string;
     secondaryCta: string;
     portraitSlotLabel: string;
     portraitCaptionRole: string;
-    highlights: HighlightMetric[];
   };
-  about: {
+  credibility: {
+    kicker: string;
+    heading: string;
+    description: string;
+    logosLabel: string;
+    highlights: HighlightMetric[];
+    logos: CredibilityLogoItem[];
+    aboutLinkLabel: string;
+  };
+  roadmap: {
+    kicker: string;
+    priceLabel: string;
+    heading: string;
+    description: string;
+    insideTitle: string;
+    insideItems: string[];
+    formTitle: string;
+    formSubtitle: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    stageLabel: string;
+    stageOptions: { value: string; label: string }[];
+    submitLabel: string;
+    validationError: string;
+    successTitle: string;
+    successMessage: string;
+    downloadAgainLabel: string;
+    whatsappShareLabel: string;
+    whatsappMessagePrefix: string;
+    privacyNote: string;
+  };
+  nusawater: {
+    kicker: string;
+    priceLabel: string;
+    heading: string;
+    positioning: string;
+    description: string;
+    pillarsTitle: string;
+    pillars: string[];
+    ctaLabel: string;
+    whatsappMessage: string;
+  };
+  story: {
     kicker: string;
     heading: string;
     paragraphs: string[];
-    profileCardTitle: string;
-    profileDetails: { label: string; value: string; logoKey?: 'nira' | 'idwa' }[];
+    missionLabel: string;
+    missionStatement: string;
+    visualCaption: string;
+    aboutCtaLabel: string;
   };
-  visionMission: {
+  learn: {
     kicker: string;
     heading: string;
+    intro: string;
+    pilotNote: string;
+    tierHeadings: {
+      entry: string;
+      individual: string;
+      premium: string;
+    };
+    entryItems: ProductItem[];
+    individualItems: ProductItem[];
+    premiumItem: ProductItem;
+  };
+  speaking: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    pilotNote: string;
+    items: ProductItem[];
+  };
+  portfolio: {
+    kicker: string;
+    heading: string;
+    highlightNumber: string;
+    highlightTitle: string;
+    highlightDescription: string;
+    filters: { key: 'all' | 'events' | 'industrial'; label: string }[];
+    items: PortfolioItem[];
+    lightboxClose: string;
+    lightboxPrev: string;
+    lightboxNext: string;
+  };
+  insights: {
+    kicker: string;
+    heading: string;
+    intro: string;
+    campaignTitle: string;
+    campaignDescription: string;
+    campaignCta: string;
+    tracks: InsightTrack[];
+  };
+  testimonials: {
+    kicker: string;
+    heading: string;
+    subtitle: string;
+    items: TestimonialItem[];
+  };
+  contact: {
+    kicker: string;
+    heading: string;
+    subheading: string;
+    topicsLabel: string;
+    topics: { id: string; label: string; message: string }[];
+    whatsappButtonLabel: string;
+    directChannelsLabel: string;
+    whatsappTitle: string;
+    socialLabel: string;
+    availabilityNote: string;
+  };
+  aboutPage: {
+    backLabel: string;
+    kicker: string;
+    heading: string;
+    lead: string;
+    paragraphs: string[];
+    profileCardTitle: string;
+    profileDetails: { label: string; value: string; logoKey?: 'nira' | 'idwa' }[];
     visionLabel: string;
     visionStatement: string;
     missionLabel: string;
+    longTermMission: string;
     missions: { number: string; text: string }[];
-    visualCaption: string;
+    ctaHeading: string;
+    ctaDescription: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
   };
   expertise: {
     kicker: string;
@@ -145,13 +268,6 @@ export interface ContentDictionary {
       items: string[];
     };
   };
-  services: {
-    kicker: string;
-    heading: string;
-    intro: string;
-    pricingNote: string;
-    items: ServiceItem[];
-  };
   experience: {
     kicker: string;
     heading: string;
@@ -160,57 +276,9 @@ export interface ContentDictionary {
     career: CareerEntry[];
     credentials: CredentialEntry[];
   };
-  portfolio: {
-    kicker: string;
-    heading: string;
-    highlightNumber: string;
-    highlightTitle: string;
-    highlightDescription: string;
-    filters: { key: 'all' | 'events' | 'industrial'; label: string }[];
-    items: PortfolioItem[];
-    lightboxClose: string;
-    lightboxPrev: string;
-    lightboxNext: string;
-  };
-  testimonials: {
-    kicker: string;
-    heading: string;
-    subtitle: string;
-    items: TestimonialItem[];
-  };
-  insights: {
-    kicker: string;
-    heading: string;
-    intro: string;
-    campaignTitle: string;
-    campaignDescription: string;
-    campaignCta: string;
-    tracks: InsightTrack[];
-  };
-  nusawater: {
-    kicker: string;
-    heading: string;
-    positioning: string;
-    description: string;
-    pillarsTitle: string;
-    pillars: string[];
-    ctaLabel: string;
-    whatsappMessage: string;
-  };
-  contact: {
-    kicker: string;
-    heading: string;
-    subheading: string;
-    topicsLabel: string;
-    topics: { id: string; label: string; message: string }[];
-    whatsappButtonLabel: string;
-    directChannelsLabel: string;
-    whatsappTitle: string;
-    socialLabel: string;
-    availabilityNote: string;
-  };
   footer: {
     tagline: string;
+    mission: string;
     copyright: string;
     navigationTitle: string;
     connectTitle: string;
@@ -221,79 +289,549 @@ export interface ContentDictionary {
   };
 }
 
+const SHARED_CREDIBILITY_LOGOS: CredibilityLogoItem[] = [
+  { key: 'nira', label: 'NIRA', kind: 'company' },
+  { key: 'idwa', label: 'IdWA', kind: 'company' },
+  { key: 'gradiant', label: 'Gradiant', kind: 'company' },
+  { key: 'suez', label: 'SUEZ', kind: 'company' },
+  { key: 'gewater', label: 'GE Water', kind: 'company' },
+  { key: 'tetrapak', label: 'Tetra Pak', kind: 'company' },
+  { key: 'nalco', label: 'Nalco Indonesia', kind: 'company' },
+  { key: 'itb', label: 'ITB', kind: 'institution' },
+  { key: 'uopeople', label: 'University of the People', kind: 'institution' },
+];
+
 export const CONTENT: Record<Language, ContentDictionary> = {
   id: {
     meta: {
       langName: 'Bahasa Indonesia',
-      title: 'Fatrian Rusydy | Solution Architect untuk Air Industri Indonesia',
+      title: 'Fatrian Rusydy — The Water Career Guy | Building Careers and Businesses in Water',
+      aboutTitle: 'Tentang Fatrian Rusydy — Rekam Jejak & Kompetensi Teknis',
     },
     nav: {
       items: [
-        { id: 'home', label: 'Home', href: '#home' },
-        { id: 'about', label: 'About', href: '#about' },
-        { id: 'expertise', label: 'Expertise', href: '#expertise' },
-        { id: 'services', label: 'Services', href: '#services' },
-        { id: 'experience', label: 'Experience', href: '#experience' },
-        { id: 'portfolio', label: 'Portfolio', href: '#portfolio' },
-        { id: 'insights', label: 'Insights', href: '#insights' },
-        { id: 'contact', label: 'Contact', href: '#contact' },
+        { id: 'home', label: 'Home', target: 'home', sectionId: 'home' },
+        { id: 'about', label: 'About', target: 'about' },
+        { id: 'learn', label: 'Learn', target: 'home', sectionId: 'learn' },
+        { id: 'speaking', label: 'Speaking', target: 'home', sectionId: 'speaking' },
+        { id: 'projects', label: 'Projects', target: 'home', sectionId: 'projects' },
+      ],
+      drawerExtraItems: [
+        { id: 'roadmap', label: 'Roadmap', target: 'home', sectionId: 'roadmap' },
+        { id: 'nusawater', label: 'Nusawater', target: 'home', sectionId: 'nusawater' },
+        { id: 'story', label: 'My Story', target: 'home', sectionId: 'my-story' },
+        { id: 'insights', label: 'Insights', target: 'home', sectionId: 'insights' },
+        { id: 'testimonials', label: 'Testimonials', target: 'home', sectionId: 'testimonials' },
+        { id: 'contact', label: 'Contact', target: 'home', sectionId: 'contact' },
       ],
       connectCta: "Let's Connect",
       openMenuLabel: 'Buka menu navigasi',
       closeMenuLabel: 'Tutup menu navigasi',
     },
     hero: {
-      eyebrow: 'Jakarta, Indonesia · Executive Profile',
-      name: 'FATRIAN RUSYDY',
-      positioning: 'Solution Architect untuk Air Industri Indonesia',
-      tagline: 'Bridging Water Technology, Industrial Solutions & Business Strategy.',
-      quote:
-        '"Building smarter industrial water solutions for a more water-secure Indonesia."',
+      persona: 'The Water Career Guy',
+      authority: 'Industrial Water Business Leader',
+      name: 'Fatrian Rusydy',
+      tagline: 'Building Careers and Businesses in Water.',
+      mission:
+        'Mengembangkan talenta dan bisnis yang akan membentuk masa depan industri air.',
       roles: [
         'CEO, NIRA (PT Energi Jaya Inovasi)',
-        'Strategic Communication & Digital, Indonesian Water Association (IdWA) 2025–2029',
+        'Strategic Communication & Digital, IdWA (2025–2029)',
         'Founder, Nusawater',
       ],
-      primaryCta: 'Undang sebagai Narasumber',
-      primaryCtaMessage:
-        'Halo Pak Fatrian, saya ingin mengundang Bapak sebagai narasumber/moderator untuk acara kami.',
-      secondaryCta: 'Jelajahi Profil',
+      primaryCta: 'Unduh Roadmap Gratis',
+      secondaryCta: 'Program & Layanan',
       portraitSlotLabel: 'Foto Profil Profesional',
-      portraitCaptionRole: 'CEO NIRA · IdWA · Founder Nusawater',
+      portraitCaptionRole: 'The Water Career Guy · CEO NIRA · Founder Nusawater',
+    },
+    credibility: {
+      kicker: 'Kredibilitas Industri',
+      heading: 'Berpengalaman dari Lapangan Teknik hingga Kepemimpinan Bisnis',
+      description:
+        'Lebih dari 17 tahun membangun karier dan proyek air industri lintas perusahaan multinasional, nasional, serta asosiasi profesi di Asia Tenggara.',
+      logosLabel: 'Pernah berkontribusi & belajar di',
       highlights: [
         {
           value: '17+',
           label: 'Tahun Pengalaman',
-          context: 'Pengolahan air industri & komersial',
+          context: 'Rekayasa pengolahan air & komersial',
         },
         {
           value: '80+',
           label: 'Proyek Air Industri',
-          context: 'Implementasi di berbagai sektor industri',
+          context: 'Lintas fasilitas manufaktur & utilitas',
         },
         {
           value: '10',
           label: 'Organisasi',
-          context: 'Perusahaan multinasional, nasional & asosiasi',
+          context: 'Multinasional, nasional & asosiasi',
         },
         {
           value: 'Asia Tenggara',
-          label: 'Pengalaman Regional',
+          label: 'Jangkauan Regional',
           context: 'Proyek & kepemimpinan lintas negara',
         },
       ],
+      logos: SHARED_CREDIBILITY_LOGOS,
+      aboutLinkLabel: 'Lihat timeline karier lengkap & kompetensi teknis',
     },
-    about: {
-      kicker: '01. Profil Profesional',
-      heading: 'Menjembatani Rekayasa Teknologi Air dan Strategi Bisnis Industri',
+    roadmap: {
+      kicker: 'Free Resource · PDF',
+      priceLabel: 'Gratis',
+      heading: 'Free Water Career Roadmap',
+      description:
+        'Peta jalan praktis untuk mahasiswa teknik, engineer lapangan, maupun profesional yang ingin naik level ke peran spesialis, komersial, hingga kepemimpinan di industri air.',
+      insideTitle: 'Apa yang Anda dapatkan di dalam PDF:',
+      insideItems: [
+        '4 tahap perjalanan karier: Fondasi, Spesialis, Komersial, dan Kepemimpinan.',
+        'Daftar kompetensi teknis inti (WTP, WWTP, RO, SWRO, UF, MBR) dan keterampilan bisnis.',
+        'Strategi transisi dari peran teknis menuju peran komersial dan manajemen proyek.',
+        'Checklist tindakan praktis minggu ini dan akses ekosistem Nusawater.',
+      ],
+      formTitle: 'Dapatkan Water Career Roadmap PDF',
+      formSubtitle: 'Isi nama dan email untuk langsung mengunduh file PDF gratis.',
+      nameLabel: 'Nama lengkap',
+      namePlaceholder: 'Contoh: Budi Santoso',
+      emailLabel: 'Alamat email',
+      emailPlaceholder: 'nama@email.com',
+      stageLabel: 'Tahap karier saat ini',
+      stageOptions: [
+        { value: 'student', label: 'Mahasiswa / Fresh Graduate' },
+        { value: 'early', label: '0–3 tahun di industri air / teknik' },
+        { value: 'mid', label: '3–8 tahun (Engineer / Sales / Project)' },
+        { value: 'switch', label: 'Profesional lintas industri yang ingin masuk ke sektor air' },
+      ],
+      submitLabel: 'Unduh Roadmap PDF Gratis',
+      validationError: 'Mohon masukkan nama lengkap dan alamat email yang valid.',
+      successTitle: 'PDF Roadmap siap digunakan',
+      successMessage:
+        'File Water-Career-Roadmap-Fatrian-Rusydy.pdf telah mulai diunduh. Simpan panduan ini dan mulai dari satu langkah aksi minggu ini.',
+      downloadAgainLabel: 'Unduh Ulang PDF',
+      whatsappShareLabel: 'Gabung Nusawater via WhatsApp',
+      whatsappMessagePrefix: 'Halo Pak Fatrian, saya sudah mengunduh Water Career Roadmap PDF. Nama saya',
+      privacyNote: 'Tanpa spam. Digunakan untuk membagikan panduan karier dan pembaruan Nusawater.',
+    },
+    nusawater: {
+      kicker: 'Community Platform · Gratis',
+      priceLabel: 'Gratis',
+      heading: 'Nusawater Community',
+      positioning: 'Connecting Indonesia’s Water Professionals.',
+      description:
+        'Platform komunitas gratis untuk bertukar pengalaman lapangan, memperluas jejaring industri, dan tumbuh bersama para praktisi, akademisi, serta talenta muda sektor air Indonesia.',
+      pillarsTitle: 'Fokus Kolaborasi Komunitas',
+      pillars: [
+        'Knowledge sharing lintas disiplin',
+        'Professional networking industri air',
+        'Water career development',
+        'Industrial water insights',
+        'Collaboration opportunities',
+      ],
+      ctaLabel: 'Gabung Nusawater – Gratis',
+      whatsappMessage:
+        'Halo Pak Fatrian, saya ingin bergabung dengan komunitas Nusawater (Gratis). Mohon informasi link atau cara bergabungnya.',
+    },
+    story: {
+      kicker: 'My Story',
+      heading: 'Mengapa Saya Mendedikasikan Karier untuk Talenta & Bisnis Air',
       paragraphs: [
-        'Fatrian Rusydy adalah Insinyur Kimia lulusan Institut Teknologi Bandung (ITB) dan pemegang gelar MBA, dengan pengalaman lebih dari 17 tahun di bidang pengolahan air industri.',
-        'Sepanjang perjalanan kariernya, Fatrian telah berkontribusi di 10 organisasi, termasuk Nalco, GE Water, SUEZ, dan Gradiant.',
-        'Saat ini, ia memimpin NIRA sebagai CEO dan aktif berkontribusi dalam pengembangan ekosistem industri air Indonesia melalui Indonesian Water Association (IdWA).',
-        'Dengan pengalaman teknis di bidang Reverse Osmosis (RO), Seawater Reverse Osmosis (SWRO), Ultrafiltration (UF), Membrane Bioreactor (MBR), dan Wastewater Treatment Plant (WWTP), Fatrian menjembatani kompleksitas teknologi dengan kebutuhan bisnis dan keputusan strategis industri.',
+        'Perjalanan saya dimulai dari Teknik Kimia ITB dan peran utility engineer di lapangan—melihat langsung bagaimana setiap keputusan teknis memengaruhi keberlanjutan operasional pabrik dan lingkungan.',
+        'Selama lebih dari 17 tahun di organisasi global dan nasional seperti Nalco, GE Water, SUEZ, Gradiant, hingga memimpin NIRA hari ini, saya menyaksikan satu pola yang berulang: tantangan air Indonesia tidak hanya soal teknologi, tetapi juga kesiapan manusianya dan ketajaman strategi bisnisnya.',
+        'Dari keyakinan itulah lahir persona The Water Career Guy dan komunitas Nusawater—agar lebih banyak engineer, sales engineer, dan pemimpin muda tidak berjalan sendiri saat membangun karier bermakna di sektor air.',
+      ],
+      missionLabel: 'Long-Term Mission',
+      missionStatement:
+        'Developing the people and businesses that will shape the future of water.',
+      visualCaption: 'Arah Kontribusi untuk Ketahanan Air Indonesia',
+      aboutCtaLabel: 'Baca Profil Lengkap, Timeline & Kompetensi Teknis',
+    },
+    learn: {
+      kicker: 'Learn With Me',
+      heading: 'Program Pengembangan Karier Industri Air',
+      intro:
+        'Pilih format belajar yang sesuai dengan tahap perjalanan karier Anda—mulai dari kelas pengantar dan toolkit praktis hingga pendampingan intensif 4 minggu.',
+      pilotNote:
+        'Catatan: Harga yang tercantum adalah tarif pilot yang diusulkan untuk menguji kebutuhan pasar. Jadwal dan ketersediaan dikonfirmasi langsung melalui WhatsApp.',
+      tierHeadings: {
+        entry: 'Entry · Mulai dari Dasar',
+        individual: 'Individual · Pendampingan 1-on-1',
+        premium: 'Premium · Transformasi Intensif',
+      },
+      entryItems: [
+        {
+          id: 'masterclass',
+          level: 'Entry',
+          levelLabel: 'Entry · Kelas Terarah',
+          title: 'Water Career Masterclass',
+          subtitle: 'Peta jalan lengkap masuk & berkembang di industri air',
+          description:
+            'Sesi kelas ringkas dan aplikatif yang membedah lanskap perusahaan air, jalur engineering vs. komersial, serta keterampilan yang paling dicari perekrut.',
+          format: 'Online Masterclass',
+          priceLabel: 'Harga pilot',
+          priceValue: 'Rp99–199K',
+          ctaLabel: 'Daftar Interest',
+          whatsappMessage:
+            'Halo Pak Fatrian, saya tertarik mengikuti Water Career Masterclass (Rp99–199K). Mohon informasi jadwal batch berikutnya.',
+        },
+        {
+          id: 'toolkit',
+          level: 'Entry',
+          levelLabel: 'Entry · Panduan Praktis',
+          title: 'CV and Interview Toolkit',
+          subtitle: 'Template & panduan siap pakai untuk posisi sektor air',
+          description:
+            'Paket referensi penulisan CV berorientasi dampak, daftar pertanyaan wawancara teknis maupun komersial, dan kerangka menjawab studi kasus.',
+          format: 'Digital Toolkit',
+          priceLabel: 'Harga pilot',
+          priceValue: 'Rp149K',
+          ctaLabel: 'Pesan Toolkit',
+          whatsappMessage:
+            'Halo Pak Fatrian, saya tertarik memesan CV and Interview Toolkit (Rp149K). Mohon informasi cara pembeliannya.',
+        },
+      ],
+      individualItems: [
+        {
+          id: 'mentoring',
+          level: 'Individual',
+          levelLabel: 'Individual · 1-on-1',
+          title: 'Career Mentoring',
+          subtitle: 'Diskusi strategis 60 menit untuk arah karier Anda',
+          description:
+            'Pemetaan karier personal—baik Anda ingin masuk ke sektor air, berpindah dari teknis ke komersial, atau mempersiapkan langkah menuju peran kepemimpinan.',
+          format: 'Durasi: 60 menit',
+          priceLabel: 'Harga pilot',
+          priceValue: 'Rp500K',
+          ctaLabel: 'Booking Mentoring',
+          whatsappMessage:
+            'Halo Pak Fatrian, saya tertarik menjadwalkan sesi Career Mentoring 1-on-1 (Rp500K).',
+        },
+        {
+          id: 'interview-prep',
+          level: 'Individual',
+          levelLabel: 'Individual · 1-on-1',
+          title: 'Interview Preparation',
+          subtitle: 'Simulasi wawancara intensif & umpan balik terukur',
+          description:
+            'Latihan wawancara terstruktur untuk peran process engineering, project management, sales engineering, hingga posisi manajerial di perusahaan air.',
+          format: 'Durasi: 60 menit',
+          priceLabel: 'Harga pilot',
+          priceValue: 'Rp750K',
+          ctaLabel: 'Jadwalkan Simulasi',
+          whatsappMessage:
+            'Halo Pak Fatrian, saya ingin menjadwalkan sesi Interview Preparation 1-on-1 (Rp750K).',
+        },
+      ],
+      premiumItem: {
+        id: 'accelerator',
+        level: 'Premium',
+        levelLabel: 'Premium · Cohort / Intensif',
+        title: 'Four-week Water Career Accelerator',
+        subtitle: 'Program akselerasi 4 minggu untuk membangun posisi & kesiapan karier di industri air',
+        description:
+          'Pendampingan terstruktur selama empat minggu yang menggabungkan fondasi industri air, positioning personal brand LinkedIn, perbaikan CV & wawancara, hingga strategi jejaring bersama pemimpin industri.',
+        format: 'Durasi: 4 minggu terstruktur',
+        highlights: [
+          'Minggu 1: Peta ekosistem air, pemilihan jalur karier & positioning',
+          'Minggu 2: Audit CV, portofolio proyek & optimasi profil LinkedIn',
+          'Minggu 3: Simulasi wawancara teknis, komersial & studi kasus',
+          'Minggu 4: Rencana aksi 90 hari & strategi networking profesional',
+        ],
+        priceLabel: 'Harga pilot',
+        priceValue: 'Rp2,5–4 juta',
+        ctaLabel: 'Daftar Waitlist Accelerator',
+        whatsappMessage:
+          'Halo Pak Fatrian, saya tertarik dengan Four-week Water Career Accelerator (Rp2,5–4 juta). Mohon informasi silabus dan jadwal cohort berikutnya.',
+        featured: true,
+      },
+    },
+    speaking: {
+      kicker: 'Speaking & Corporate Training',
+      heading: 'Kolaborasi untuk Organisasi, Forum & Tim Industri',
+      intro:
+        'Mendukung perusahaan manufaktur, utilitas, asosiasi, dan penyelenggara konferensi dengan perspektif praktis dari lapangan rekayasa sekaligus ruang rapat direksi.',
+      pilotNote:
+        'Nilai investasi merupakan tarif awal yang diusulkan. Ruang lingkup materi, durasi, dan jadwal disesuaikan melalui diskusi langsung.',
+      items: [
+        {
+          id: 'speaking',
+          level: 'Corporate',
+          levelLabel: 'Corporate · Forum & Konferensi',
+          title: 'Speaking Engagement',
+          subtitle: 'Keynote Speaker, Panelis & Moderator',
+          description:
+            'Topik mencakup ketahanan air industri, kepemimpinan karier teknik, transformasi komersial sektor air, serta pembangunan ekosistem industri air Indonesia.',
+          format: 'Seminar · Konferensi · Forum Industri',
+          highlights: [
+            'Keynote & panel discussion berbasis pengalaman lapangan',
+            'Moderasi forum nasional maupun internasional',
+            'Sesi kepemimpinan & karier untuk kampus atau perusahaan',
+          ],
+          priceLabel: 'Mulai dari',
+          priceValue: 'Rp5 juta+',
+          ctaLabel: 'Undang sebagai Narasumber',
+          whatsappMessage:
+            'Halo Pak Fatrian, saya ingin mengundang Bapak sebagai Speaker/Moderator untuk acara organisasi kami (mulai Rp5 juta+). Berikut detail singkat acaranya:',
+          featured: true,
+        },
+        {
+          id: 'corporate-training',
+          level: 'Corporate',
+          levelLabel: 'Corporate · In-House Program',
+          title: 'Technical and Commercial Training',
+          subtitle: 'Pelatihan tim engineering, operasi & komersial',
+          description:
+            'Kurikulum yang disesuaikan untuk meningkatkan pemahaman teknis sistem pengolahan air sekaligus ketajaman komersial dalam menjual dan mengelola solusi air industri.',
+          format: 'In-house Workshop · Online / Offline',
+          highlights: [
+            'Modul teknis: RO, SWRO, UF, MBR, WTP, WWTP & water reuse',
+            'Modul komersial: consultative technical sales & value selling',
+            'Studi kasus berbasis tantangan operasional perusahaan Anda',
+          ],
+          priceLabel: 'Mulai dari',
+          priceValue: 'Rp15 juta+',
+          ctaLabel: 'Konsultasikan Training',
+          whatsappMessage:
+            'Halo Pak Fatrian, kami tertarik berdiskusi mengenai program Technical and Commercial Training untuk tim perusahaan kami (mulai Rp15 juta+).',
+          featured: true,
+        },
+      ],
+    },
+    portfolio: {
+      kicker: 'Selected Projects & Impact',
+      heading: 'Rekam Jejak Proyek & Kontribusi Industri',
+      highlightNumber: '80+',
+      highlightTitle: 'Proyek Pengolahan Air Industri di Asia Tenggara',
+      highlightDescription:
+        'Pengalaman eksekusi meliputi pengolahan air baku, desalinasi, pemurnian air proses, daur ulang air industri, dan pengolahan air limbah di beragam fasilitas manufaktur dan utilitas.',
+      filters: [
+        { key: 'all', label: 'Semua Dokumentasi' },
+        { key: 'events', label: 'Forum & IdWA' },
+        { key: 'industrial', label: 'Proyek & Lapangan' },
+      ],
+      items: [
+        {
+          id: 'water-indonesia-2025',
+          filterKey: 'events',
+          category: 'Moderator & Forum Industri',
+          title: 'Moderator – Water Indonesia 2025',
+          organizer: 'IdWA x Global Water Partnership Southeast Asia',
+          locationDate: 'JIExpo Kemayoran, Jakarta · 13 September 2025',
+          summary:
+            'Memandu sesi seminar "Water Security for Indonesia: From Scarcity to Solutions" bersama Indonesian Water Association (IdWA) dan Global Water Partnership Southeast Asia dalam rangkaian pameran dan forum Water Indonesia 2025.',
+          imageUrl: '/src/assets/images/conference_forum_stage_1797305907560.jpg',
+          imageAlt:
+            'Ilustrasi panggung forum seminar Water Indonesia 2025 — slot foto dokumentasi moderator Fatrian Rusydy',
+          isPlaceholderNote:
+            'Visual representatif panggung forum — foto dokumentasi asli Water Indonesia 2025 akan ditambahkan.',
+          externalUrl: 'https://idwa.or.id/',
+          externalLabel: 'Lihat Referensi IdWA',
+        },
+        {
+          id: 'idwa-water-engineer',
+          filterKey: 'events',
+          category: 'Kegiatan Asosiasi IdWA',
+          title: 'IdWA Professional Activities — Water Engineer Series',
+          organizer: 'Indonesian Water Association (IdWA)',
+          locationDate: 'Jakarta · 2025',
+          summary:
+            'Keterlibatan aktif bersama IdWA dalam penguatan kapasitas profesional air Indonesia, termasuk koordinasi program Water Engineer 3.0 dan komunikasi strategis organisasi periode 2025–2029.',
+          imageUrl: '/src/assets/images/membrane_engineering_detail_1797305908305.jpg',
+          imageAlt:
+            'Modul membran pengolahan air industri yang menjadi fokus pelatihan teknis IdWA Water Engineer Series',
+          externalUrl: 'https://idwa.or.id/',
+          externalLabel: 'Kunjungi idwa.or.id',
+        },
+        {
+          id: 'industrial-site-experience',
+          filterKey: 'industrial',
+          category: 'Pengalaman Lapangan & Proyek',
+          title: 'Industrial Site Visit & Project Experience',
+          organizer: '80+ Proyek Air Industri di Asia Tenggara',
+          locationDate: 'RO · SWRO · UF · MBR · WWTP',
+          summary:
+            'Rangkaian implementasi solusi air industri, evaluasi teknis fasilitas existing, serta optimasi sistem membran dan pengolahan limbah di berbagai sektor manufaktur dan utilitas.',
+          imageUrl: '/src/assets/images/industrial_ro_facility_1797305906826.jpg',
+          imageAlt:
+            'Fasilitas sistem pengolahan air Reverse Osmosis industri — slot foto kunjungan lapangan',
+          isPlaceholderNote:
+            'Visual fasilitas RO representatif — foto kunjungan lapangan & proyek akan disuplai kemudian.',
+        },
+      ],
+      lightboxClose: 'Tutup pratinjau',
+      lightboxPrev: 'Dokumentasi sebelumnya',
+      lightboxNext: 'Dokumentasi berikutnya',
+    },
+    insights: {
+      kicker: 'Featured Insights',
+      heading: 'Gagasan seputar Air, Bisnis & Karier',
+      intro:
+        'Catatan lapangan, analisis industri, dan panduan pengembangan karier yang dipublikasikan secara berkala di LinkedIn.',
+      campaignTitle: 'Kampanye Tulisan #100HariNulis',
+      campaignDescription:
+        'Inisiatif konsistensi menulis di LinkedIn yang membahas realita teknis pengolahan air industri, ketahanan air nasional, tata kelola utilitas, serta strategi karier profesional teknik di Indonesia.',
+      campaignCta: 'Baca Artikel di LinkedIn',
+      tracks: [
+        {
+          id: 'tech-water',
+          tag: 'Teknologi & Operasi',
+          title: 'Industrial Water Treatment & Membrane Systems',
+          summary:
+            'Pembahasan praktis seputar desain, keandalan operasi, dan optimasi biaya siklus hidup sistem RO, SWRO, UF, MBR, dan WWTP di lingkungan pabrik.',
+          focusTopics: ['RO & SWRO', 'UF & MBR', 'WWTP & Water Reuse'],
+          ctaLabel: 'Read on LinkedIn',
+        },
+        {
+          id: 'security-governance',
+          tag: 'Ketahanan Air',
+          title: 'Water Security & Industrial Governance',
+          summary:
+            'Perspektif tata kelola air Indonesia, risiko kelangkaan air bagi sektor industri, dan peran kolaborasi lintas pemangku kepentingan.',
+          focusTopics: ['Water Security Indonesia', 'Water Governance', 'Sustainability'],
+          ctaLabel: 'Read on LinkedIn',
+        },
+        {
+          id: 'strategy-career',
+          tag: 'Karier & Kepemimpinan',
+          title: 'Business Strategy & Water Career Leadership',
+          summary:
+            'Menjembatani bahasa engineering ke keputusan direksi, pengembangan bisnis solusi air, serta pembinaan talenta profesional muda.',
+          focusTopics: ['Water Career', 'Commercial Strategy', 'Leadership'],
+          ctaLabel: 'Read on LinkedIn',
+        },
+      ],
+    },
+    testimonials: {
+      kicker: 'Testimonials',
+      heading: 'Apa Kata Mitra & Rekan Kerja',
+      subtitle:
+        'Perspektif langsung dari mitra kolaborasi, pimpinan global, dan rekan kerja lintas organisasi.',
+      items: [
+        {
+          id: 'dewi-soemanegara',
+          category: 'Kolaborasi Program & Mentoring',
+          author: 'Dewi Fadhilah Soemanegara',
+          role: 'Founder',
+          organization: 'Aksa Academy Indonesia',
+          avatarUrl: '/assets/aistudio/image_34728631.png',
+          featured: true,
+          paragraphs: [
+            'Working with Fatrian Rusydy on the Aksa Academy x The Srikandi Active webinar project has been such a rewarding experience. From the very start, it was clear that he’s not just an expert in commercial and engineering, but also someone who genuinely cares about sharing knowledge and empowering others.',
+            'As the Commercial Head of Water at NIRA, Fatrian brings a unique perspective, having worked across multiple industries before fully stepping into the water sector. His ability to bridge engineering, business, and leadership makes him a strong advocate for sustainable solutions and career growth.',
+            'Beyond his technical expertise, Fatrian is a natural mentor. In his session on Becoming a Magnetic Talent, he didn’t just talk about career growth; he made it practical, relatable, and actionable. Working with him on this project, I saw firsthand how committed he is to helping others grow, not just in their careers but also in their confidence and mindset.',
+            'If you’re looking for someone who understands water security, leadership, and career transformation, Fatrian is someone worth knowing. His dedication to his field and his generosity in sharing knowledge make him a standout leader and collaborator.',
+          ],
+        },
+        {
+          id: 'sampaguita-lamiran',
+          category: 'Kolaborasi Kepemimpinan & Personal Branding',
+          author: 'Sampaguita Lamiran',
+          role: 'Founder',
+          organization: 'The Srikandi Active',
+          avatarUrl: '/assets/aistudio/image_14948eef.png',
+          featured: true,
+          paragraphs: [
+            'Pak Fatrian’s kinesthetic learning style and quick adaptability helped him build confidence in elevating his personal brand. His thirst for growth—while staying grounded—allowed him to expand with clarity and purpose.',
+            'Let’s not keep our lights hidden within.',
+            'Beyond our collaboration, I feel honoured to witness his journey, especially his dedication to creating impact through the water industry.',
+            "If you're seeking a speaker on leadership, change management, or someone deeply rooted in the water industry, I couldn’t recommend Pak Fatrian more.",
+            'He’s building more than a presence—he’s creating meaningful influence.',
+          ],
+        },
+        {
+          id: 'delroy-hector',
+          category: 'Kepemimpinan Komersial Global',
+          author: 'Delroy Hector',
+          role: 'Commercial Director Caribbean',
+          organization: 'Veolia Water Tech',
+          avatarUrl: '/assets/aistudio/image_3708f2d5.png',
+          paragraphs: [
+            'Fatrian, is a real asset in any business. He is both customer and commercially focused and drives results. He is also very personable and a pleasure to work with. To drive and support growth in Water and Waste Water treatment he pro-actively sought customer, colleague, channel partners and market feedback, using this to partner with Sales Leadership, Commercial Engineering, Regional and Global Business Leaders to: develop, deliver and promote profitable propositions and enhance both the customer and business growth through a period of significant market and brand growth.',
+          ],
+        },
+        {
+          id: 'pramudito-aw',
+          category: 'Rekan Praktisi Teknologi Air',
+          author: 'Pramudito A. W.',
+          role: 'Water & Process Liquid Purification and Separation Enthusiast | Membrane (UF, NF, RO) & Ion Exchange Resin Technology',
+          avatarUrl: '/assets/aistudio/image_4fa371bb.png',
+          paragraphs: [
+            'Fatrian is a hard worker with high determination. He can think strategically, act technically, open minded, and has a good communication skills. He can work as a team as well as a leader. I believe that he will always do the best for both his career & life.',
+          ],
+        },
+        {
+          id: 'jason-haase',
+          category: 'Rekan Kepemimpinan SUEZ',
+          author: 'Jason Haase',
+          role: 'Filters & Spiral Wound Membranes Global Product Line Director',
+          organization: 'Veolia',
+          avatarUrl: '/assets/aistudio/image_7e726aa0.png',
+          paragraphs: [
+            'Fatrian was a strong part of the SUEZ team in the time I worked with him - greatly appreciated his consistent professionalism, work ethic, and ability to learn quickly!',
+          ],
+        },
+      ],
+    },
+    contact: {
+      kicker: 'Contact & Collaboration',
+      heading: 'Mari Berkolaborasi Membangun Karier & Bisnis Air',
+      subheading:
+        'Baik Anda mencari pendampingan karier, pelatihan tim, undangan berbicara, maupun kemitraan strategis industri air—pilih topik untuk langsung terhubung.',
+      topicsLabel: 'Pilih topik kebutuhan Anda:',
+      topics: [
+        {
+          id: 'career-program',
+          label: 'Masterclass / Accelerator',
+          message:
+            'Halo Pak Fatrian, saya tertarik dengan program belajar karier industri air (Masterclass / Toolkit / Accelerator). Mohon informasi lebih lanjut.',
+        },
+        {
+          id: 'mentoring',
+          label: 'Mentoring / Interview Prep',
+          message:
+            'Halo Pak Fatrian, saya ingin menjadwalkan sesi 1-on-1 Career Mentoring atau Interview Preparation.',
+        },
+        {
+          id: 'speaking',
+          label: 'Speaking Engagement',
+          message:
+            'Halo Pak Fatrian, saya ingin berdiskusi mengenai undangan sebagai Speaker/Moderator untuk acara kami.',
+        },
+        {
+          id: 'training',
+          label: 'Corporate Training',
+          message:
+            'Halo Pak Fatrian, saya ingin berdiskusi mengenai program Technical and Commercial Training untuk tim perusahaan kami.',
+        },
+        {
+          id: 'partnership',
+          label: 'Strategic Partnership',
+          message:
+            'Halo Pak Fatrian, saya ingin berdiskusi mengenai peluang Strategic Partnership atau kolaborasi di sektor air industri.',
+        },
+      ],
+      whatsappButtonLabel: 'Hubungi via WhatsApp',
+      directChannelsLabel: 'Kanal Komunikasi Resmi',
+      whatsappTitle: 'WhatsApp Direct',
+      socialLabel: 'Jejaring Profesional',
+      availabilityNote:
+        'Tidak perlu mengisi formulir panjang. Pilih topik di atas untuk membuka pesan WhatsApp otomatis.',
+    },
+    aboutPage: {
+      backLabel: 'Kembali ke Beranda',
+      kicker: 'About · Industrial Water Business Leader',
+      heading: 'Fatrian Rusydy — The Water Career Guy',
+      lead: 'Menjembatani rekayasa teknologi air, strategi bisnis industri, dan pengembangan talenta untuk masa depan air Indonesia.',
+      paragraphs: [
+        'Fatrian Rusydy adalah Insinyur Kimia lulusan Institut Teknologi Bandung (ITB) dan pemegang gelar MBA (University of the People) serta sertifikasi PMP, dengan pengalaman lebih dari 17 tahun di bidang pengolahan air industri.',
+        'Sepanjang perjalanan kariernya, Fatrian telah berkontribusi di 10 organisasi—termasuk BASF / Cognis, Nalco Indonesia, Tetra Pak, GE Water, SUEZ, Gradiant, hingga memimpin NIRA (PT Energi Jaya Inovasi) sebagai CEO.',
+        'Selain memimpin bisnis air industri, ia aktif memperkuat ekosistem melalui peran Strategic Communication & Digital di Indonesian Water Association (IdWA) periode 2025–2029 serta mendirikan komunitas Nusawater untuk menghubungkan profesional air Indonesia.',
       ],
       profileCardTitle: 'Ringkasan Kepemimpinan',
       profileDetails: [
+        {
+          label: 'Persona Publik',
+          value: 'The Water Career Guy',
+        },
         {
           label: 'Posisi Utama',
           value: 'CEO, NIRA (PT Energi Jaya Inovasi)',
@@ -304,17 +842,24 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           value: 'Strategic Communication & Digital, IdWA (2025–2029)',
           logoKey: 'idwa',
         },
-        { label: 'Inisiatif Komunitas', value: 'Founder, Nusawater' },
-        { label: 'Latar Belakang', value: 'S.T. Teknik Kimia (ITB) · MBA · PMP' },
-        { label: 'Basis Operasional', value: 'Jakarta, Indonesia' },
+        {
+          label: 'Platform Komunitas',
+          value: 'Founder, Nusawater',
+        },
+        {
+          label: 'Pendidikan & Sertifikasi',
+          value: 'S.T. Teknik Kimia (ITB) · MBA · PMP',
+        },
+        {
+          label: 'Basis Operasional',
+          value: 'Jakarta, Indonesia',
+        },
       ],
-    },
-    visionMission: {
-      kicker: '02. Visi & Misi',
-      heading: 'Arah Kontribusi untuk Ketahanan Air Indonesia',
       visionLabel: 'Visi',
       visionStatement: '"Menjadikan Indonesia pemimpin global dalam ketahanan air."',
-      missionLabel: 'Misi',
+      missionLabel: 'Misi Jangka Panjang',
+      longTermMission:
+        'Developing the people and businesses that will shape the future of water.',
       missions: [
         {
           number: '01',
@@ -329,15 +874,19 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           text: 'Mencetak generasi profesional air Indonesia berikutnya.',
         },
       ],
-      visualCaption: 'Arsitektur Ketahanan Air & Infrastruktur Membran Industri',
+      ctaHeading: 'Ingin Belajar atau Berkolaborasi?',
+      ctaDescription:
+        'Kembali ke beranda untuk mengunduh Free Water Career Roadmap, melihat program mentoring & Accelerator, atau menghubungi langsung untuk undangan berbicara dan training korporat.',
+      ctaPrimary: 'Jelajahi Program di Beranda',
+      ctaSecondary: 'Diskusi via WhatsApp',
     },
     expertise: {
-      kicker: '03. Bidang Keahlian',
-      heading: 'Areas of Expertise',
+      kicker: 'Kompetensi Teknis & Bisnis',
+      heading: 'Keahlian Inti Industri Air',
       intro:
         'Kombinasi keahlian rekayasa proses pengolahan air dengan kepemimpinan komersial, manajemen proyek, dan pengembangan ekosistem industri.',
       technical: {
-        title: 'Keahlian Teknis',
+        title: 'Kompetensi Teknis',
         description:
           'Perancangan, evaluasi, dan implementasi sistem pengolahan air bersih, air proses, desalinasi, daur ulang air, serta pengolahan air limbah industri.',
         items: [
@@ -367,93 +916,9 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         ],
       },
     },
-    services: {
-      kicker: '04. Layanan & Kolaborasi',
-      heading: 'How We Can Work Together',
-      intro:
-        'Layanan profesional untuk penyelenggara forum industri, perusahaan manufaktur dan utilitas, serta para profesional muda di sektor air.',
-      pricingNote:
-        'Catatan: Nilai investasi yang tercantum adalah tarif mulai dari. Penawaran final, ruang lingkup materi, dan penjadwalan disepakati langsung melalui WhatsApp.',
-      items: [
-        {
-          id: 'speaker',
-          index: '01',
-          category: 'Forum & Konferensi',
-          title: 'Speaker & Moderator',
-          subtitle: 'Narasumber / Moderator',
-          description:
-            'Seminar, Panel Discussion, Corporate Conference, dan Industry Forum seputar teknologi air, ketahanan air industri, serta strategi transisi keberlanjutan.',
-          priceLabel: 'Mulai dari',
-          priceValue: 'Rp5.000.000 / sesi',
-          ctaLabel: 'Undang sebagai Narasumber',
-          whatsappMessage:
-            'Halo Pak Fatrian, saya ingin mengundang Bapak sebagai Narasumber/Moderator untuk acara kami. Berikut detail singkat acaranya:',
-        },
-        {
-          id: 'training',
-          index: '02',
-          category: 'Korporasi & Pabrik',
-          title: 'Corporate Training',
-          subtitle: 'In-house Training Teknis Pengolahan Air',
-          description:
-            'Pelatihan teknis terstruktur untuk tim engineering, operasional plant, dan manajemen utilitas yang disesuaikan dengan sistem pengolahan air perusahaan.',
-          topics: ['RO', 'UF', 'MBR', 'WTP', 'WWTP', 'Industrial Water Management'],
-          priceLabel: 'Mulai dari',
-          priceValue: 'Rp15.000.000 / hari',
-          ctaLabel: 'Konsultasikan Training',
-          whatsappMessage:
-            'Halo Pak Fatrian, saya ingin berkonsultasi mengenai program In-house Corporate Training pengolahan air untuk tim perusahaan kami.',
-        },
-        {
-          id: 'mentoring',
-          index: '03',
-          category: 'Pengembangan Karier',
-          title: 'Professional Mentoring',
-          subtitle: 'Mentoring Karier Profesional Air',
-          description:
-            'Sesi diskusi terarah untuk memetakan jalur karier teknik maupun komersial di industri pengolahan air nasional dan multinasional.',
-          duration: 'Durasi: 60 menit',
-          priceLabel: 'Mulai dari',
-          priceValue: 'Rp500.000',
-          ctaLabel: 'Booking Mentoring',
-          whatsappMessage:
-            'Halo Pak Fatrian, saya tertarik untuk menjadwalkan sesi Professional Mentoring (60 menit) terkait karier di industri air.',
-        },
-        {
-          id: 'interview',
-          index: '04',
-          category: 'Kesiapan Profesional',
-          title: 'Interview Preparation',
-          subtitle: 'Persiapan Interview Profesional',
-          description:
-            'Simulasi dan pendampingan intensif menghadapi wawancara peran engineering, sales engineering, project management, maupun kepemimpinan industri.',
-          duration: 'Durasi: 60 menit',
-          priceLabel: 'Mulai dari',
-          priceValue: 'Rp750.000',
-          ctaLabel: 'Persiapkan Interview',
-          whatsappMessage:
-            'Halo Pak Fatrian, saya ingin memesan sesi Interview Preparation (60 menit) untuk persiapan posisi profesional saya.',
-        },
-        {
-          id: 'nusawater',
-          index: '05',
-          category: 'Ekosistem & Komunitas',
-          title: 'Nusawater Community',
-          subtitle: 'Komunitas Profesional Air Indonesia',
-          description:
-            'Ruang kolaborasi, berbagi pengetahuan lapangan, dan jejaring bagi praktisi, akademisi, dan generasi muda industri air Indonesia.',
-          priceLabel: 'Keanggotaan',
-          priceValue: 'GRATIS',
-          ctaLabel: 'Gabung Nusawater',
-          whatsappMessage:
-            'Halo Pak Fatrian, saya tertarik bergabung dengan komunitas Nusawater. Mohon informasi akses bergabungnya.',
-          isCommunity: true,
-        },
-      ],
-    },
     experience: {
-      kicker: '05. Rekam Jejak',
-      heading: 'Perjalanan Karier & Kredensial Profesional',
+      kicker: 'Rekam Jejak Karier',
+      heading: 'Detail Perjalanan Karier & Kredensial',
       timelineTitle: 'Career Timeline (2009 – Present)',
       credentialsTitle: 'Pendidikan & Sertifikasi',
       career: [
@@ -531,80 +996,426 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
       ],
     },
+    footer: {
+      tagline: 'The Water Career Guy · Industrial Water Business Leader · Building Careers and Businesses in Water.',
+      mission: 'Developing the people and businesses that will shape the future of water.',
+      copyright: '© 2026 Fatrian Rusydy. Hak cipta dilindungi.',
+      navigationTitle: 'Navigasi',
+      connectTitle: 'Terhubung',
+    },
+    floatingWhatsapp: {
+      label: 'WhatsApp',
+      defaultMessage:
+        'Halo Pak Fatrian, saya ingin berdiskusi mengenai program karier, speaking, training, atau kolaborasi industri air.',
+    },
+  },
+  en: {
+    meta: {
+      langName: 'English',
+      title: 'Fatrian Rusydy — The Water Career Guy | Building Careers and Businesses in Water',
+      aboutTitle: 'About Fatrian Rusydy — Career Timeline & Technical Competencies',
+    },
+    nav: {
+      items: [
+        { id: 'home', label: 'Home', target: 'home', sectionId: 'home' },
+        { id: 'about', label: 'About', target: 'about' },
+        { id: 'learn', label: 'Learn', target: 'home', sectionId: 'learn' },
+        { id: 'speaking', label: 'Speaking', target: 'home', sectionId: 'speaking' },
+        { id: 'projects', label: 'Projects', target: 'home', sectionId: 'projects' },
+      ],
+      drawerExtraItems: [
+        { id: 'roadmap', label: 'Roadmap', target: 'home', sectionId: 'roadmap' },
+        { id: 'nusawater', label: 'Nusawater', target: 'home', sectionId: 'nusawater' },
+        { id: 'story', label: 'My Story', target: 'home', sectionId: 'my-story' },
+        { id: 'insights', label: 'Insights', target: 'home', sectionId: 'insights' },
+        { id: 'testimonials', label: 'Testimonials', target: 'home', sectionId: 'testimonials' },
+        { id: 'contact', label: 'Contact', target: 'home', sectionId: 'contact' },
+      ],
+      connectCta: "Let's Connect",
+      openMenuLabel: 'Open navigation menu',
+      closeMenuLabel: 'Close navigation menu',
+    },
+    hero: {
+      persona: 'The Water Career Guy',
+      authority: 'Industrial Water Business Leader',
+      name: 'Fatrian Rusydy',
+      tagline: 'Building Careers and Businesses in Water.',
+      mission:
+        'Developing the people and businesses that will shape the future of water.',
+      roles: [
+        'CEO, NIRA (PT Energi Jaya Inovasi)',
+        'Strategic Communication & Digital, IdWA (2025–2029)',
+        'Founder, Nusawater',
+      ],
+      primaryCta: 'Get Free Career Roadmap',
+      secondaryCta: 'Explore Programs',
+      portraitSlotLabel: 'Professional Portrait',
+      portraitCaptionRole: 'The Water Career Guy · CEO NIRA · Founder Nusawater',
+    },
+    credibility: {
+      kicker: 'Career Credibility',
+      heading: 'Proven From Field Engineering to Executive Business Leadership',
+      description:
+        'Over 17 years building careers and delivering industrial water projects across multinational corporations, national firms, and industry associations in Southeast Asia.',
+      logosLabel: 'Career & academic affiliation across',
+      highlights: [
+        {
+          value: '17+',
+          label: 'Years of Experience',
+          context: 'Industrial water engineering & commercial leadership',
+        },
+        {
+          value: '80+',
+          label: 'Industrial Water Projects',
+          context: 'Delivered across manufacturing & utility facilities',
+        },
+        {
+          value: '10',
+          label: 'Organizations',
+          context: 'Multinational, national firms & associations',
+        },
+        {
+          value: 'Southeast Asia',
+          label: 'Regional Experience',
+          context: 'Cross-border project & commercial leadership',
+        },
+      ],
+      logos: SHARED_CREDIBILITY_LOGOS,
+      aboutLinkLabel: 'View detailed career timeline & technical competencies',
+    },
+    roadmap: {
+      kicker: 'Free Resource · PDF',
+      priceLabel: 'Free',
+      heading: 'Free Water Career Roadmap',
+      description:
+        'A practical roadmap for engineering students, field engineers, and mid-career professionals aiming to move into specialist, commercial, or leadership roles in water.',
+      insideTitle: 'What is inside the PDF:',
+      insideItems: [
+        '4 career stages: Foundation, Specialist, Commercial, and Leadership.',
+        'Core technical competencies (WTP, WWTP, RO, SWRO, UF, MBR) paired with business skills.',
+        'How to transition from engineering roles into commercial & project leadership.',
+        'Immediate weekly action checklist and Nusawater community access.',
+      ],
+      formTitle: 'Download the Water Career Roadmap PDF',
+      formSubtitle: 'Enter your name and email to download your free PDF immediately.',
+      nameLabel: 'Full name',
+      namePlaceholder: 'e.g. Budi Santoso',
+      emailLabel: 'Email address',
+      emailPlaceholder: 'you@email.com',
+      stageLabel: 'Current career stage',
+      stageOptions: [
+        { value: 'student', label: 'Student / Fresh Graduate' },
+        { value: 'early', label: '0–3 years in water / engineering' },
+        { value: 'mid', label: '3–8 years (Engineer / Sales / Project)' },
+        { value: 'switch', label: 'Transitioning from another industry into water' },
+      ],
+      submitLabel: 'Download Free Roadmap PDF',
+      validationError: 'Please enter your full name and a valid email address.',
+      successTitle: 'Your Roadmap PDF is ready',
+      successMessage:
+        'Water-Career-Roadmap-Fatrian-Rusydy.pdf has started downloading. Save it and commit to one action step this week.',
+      downloadAgainLabel: 'Download PDF Again',
+      whatsappShareLabel: 'Join Nusawater via WhatsApp',
+      whatsappMessagePrefix: 'Hello Fatrian, I just downloaded the Water Career Roadmap PDF. My name is',
+      privacyNote: 'No spam. Used only for water career resources and Nusawater updates.',
+    },
+    nusawater: {
+      kicker: 'Community Platform · Free',
+      priceLabel: 'Free',
+      heading: 'Nusawater Community',
+      positioning: 'Connecting Indonesia’s Water Professionals.',
+      description:
+        'A free community platform to exchange field insights, expand professional networks, and grow alongside practitioners, academics, and emerging leaders in Indonesia’s water sector.',
+      pillarsTitle: 'Community Pillars',
+      pillars: [
+        'Cross-disciplinary knowledge sharing',
+        'Water industry professional networking',
+        'Water career development',
+        'Industrial water insights',
+        'Collaboration opportunities',
+      ],
+      ctaLabel: 'Join Nusawater – Free',
+      whatsappMessage:
+        'Hello Fatrian, I would like to join the Nusawater community (Free). Please share how I can get started.',
+    },
+    story: {
+      kicker: 'My Story',
+      heading: 'Why I Focus on Building Both Careers and Businesses in Water',
+      paragraphs: [
+        'My journey began in Chemical Engineering at ITB and hands-on utility engineering—seeing firsthand how technical decisions shape plant reliability and environmental outcomes.',
+        'Across 17+ years at Nalco, GE Water, SUEZ, Gradiant, and now leading NIRA as CEO, one truth kept repeating: Indonesia’s water challenges are not solved by technology alone—they depend on capable people and sound commercial strategy.',
+        'That conviction led to The Water Career Guy and Nusawater—so engineers, commercial professionals, and future leaders do not have to navigate water careers alone.',
+      ],
+      missionLabel: 'Long-Term Mission',
+      missionStatement:
+        'Developing the people and businesses that will shape the future of water.',
+      visualCaption: 'Strategic Direction for Indonesia’s Water Security',
+      aboutCtaLabel: 'Read Full Profile, Career Timeline & Technical Competencies',
+    },
+    learn: {
+      kicker: 'Learn With Me',
+      heading: 'Structured Programs for Water Industry Careers',
+      intro:
+        'Choose the format that fits your current stage—from entry-level classes and toolkits to 1-on-1 coaching and the four-week accelerator.',
+      pilotNote:
+        'Note: These are proposed pilot prices to test demand. Schedules and availability are confirmed directly via WhatsApp.',
+      tierHeadings: {
+        entry: 'Entry · Build Your Foundation',
+        individual: 'Individual · 1-on-1 Advisory',
+        premium: 'Premium · Intensive Cohort',
+      },
+      entryItems: [
+        {
+          id: 'masterclass',
+          level: 'Entry',
+          levelLabel: 'Entry · Guided Session',
+          title: 'Water Career Masterclass',
+          subtitle: 'Clear roadmap for breaking into and growing in water',
+          description:
+            'A focused masterclass mapping water industry employers, engineering vs. commercial tracks, and the exact skills hiring managers look for.',
+          format: 'Online Masterclass',
+          priceLabel: 'Proposed pilot price',
+          priceValue: 'Rp99–199K',
+          ctaLabel: 'Join Next Class',
+          whatsappMessage:
+            'Hello Fatrian, I am interested in the Water Career Masterclass (Rp99–199K). Please share upcoming batch details.',
+        },
+        {
+          id: 'toolkit',
+          level: 'Entry',
+          levelLabel: 'Entry · Practical Resource',
+          title: 'CV and Interview Toolkit',
+          subtitle: 'Ready-to-use templates and interview prep guide',
+          description:
+            'An actionable toolkit covering impact-driven CV templates, technical & commercial interview questions, and structured case frameworks.',
+          format: 'Digital Toolkit',
+          priceLabel: 'Proposed pilot price',
+          priceValue: 'Rp149K',
+          ctaLabel: 'Get the Toolkit',
+          whatsappMessage:
+            'Hello Fatrian, I would like to purchase the CV and Interview Toolkit (Rp149K). Please share how to proceed.',
+        },
+      ],
+      individualItems: [
+        {
+          id: 'mentoring',
+          level: 'Individual',
+          levelLabel: 'Individual · 1-on-1',
+          title: 'Career Mentoring',
+          subtitle: '60-minute focused strategy session for your career',
+          description:
+            'Personalized career mapping whether you are entering water, transitioning from technical to commercial roles, or preparing for leadership.',
+          format: 'Duration: 60 minutes',
+          priceLabel: 'Proposed pilot price',
+          priceValue: 'Rp500K',
+          ctaLabel: 'Book Mentoring',
+          whatsappMessage:
+            'Hello Fatrian, I would like to book a 1-on-1 Career Mentoring session (Rp500K).',
+        },
+        {
+          id: 'interview-prep',
+          level: 'Individual',
+          levelLabel: 'Individual · 1-on-1',
+          title: 'Interview Preparation',
+          subtitle: 'Targeted mock interview & actionable feedback',
+          description:
+            'Intensive practice covering process engineering, project management, technical sales, and commercial leadership interviews.',
+          format: 'Duration: 60 minutes',
+          priceLabel: 'Proposed pilot price',
+          priceValue: 'Rp750K',
+          ctaLabel: 'Prepare Interview',
+          whatsappMessage:
+            'Hello Fatrian, I would like to book a 1-on-1 Interview Preparation session (Rp750K).',
+        },
+      ],
+      premiumItem: {
+        id: 'accelerator',
+        level: 'Premium',
+        levelLabel: 'Premium · Four-Week Program',
+        title: 'Four-week Water Career Accelerator',
+        subtitle: 'Comprehensive four-week sprint to accelerate your water industry career',
+        description:
+          'A structured program combining water industry positioning, LinkedIn personal branding, CV & interview mastery, and direct networking strategy for ambitious water professionals.',
+        format: 'Duration: 4 weeks structured',
+        highlights: [
+          'Week 1: Water ecosystem map, career track selection & positioning',
+          'Week 2: CV overhaul, project storytelling & LinkedIn profile optimization',
+          'Week 3: Technical, commercial & case-based mock interviews',
+          'Week 4: 90-day career action plan & industry networking playbook',
+        ],
+        priceLabel: 'Proposed pilot price',
+        priceValue: 'Rp2.5–4 million',
+        ctaLabel: 'Join Accelerator Waitlist',
+        whatsappMessage:
+          'Hello Fatrian, I am interested in the Four-week Water Career Accelerator (Rp2.5–4 million). Please share the syllabus and next cohort dates.',
+        featured: true,
+      },
+    },
+    speaking: {
+      kicker: 'Speaking & Corporate Training',
+      heading: 'Commercial Engagements for Companies & Industry Forums',
+      intro:
+        'Equipping manufacturing firms, utilities, associations, and conferences with grounded insight from both field engineering and boardroom commercial leadership.',
+      pilotNote:
+        'Listed rates represent proposed pilot starting fees. Final curriculum, scope, and scheduling are tailored via direct inquiry.',
+      items: [
+        {
+          id: 'speaking',
+          level: 'Corporate',
+          levelLabel: 'Corporate · Conferences & Forums',
+          title: 'Speaking Engagement',
+          subtitle: 'Keynote Speaker, Panelist & Moderator',
+          description:
+            'Talks covering industrial water security, engineering-to-business career leadership, commercial transformation in water, and ecosystem building.',
+          format: 'Seminars · Conferences · Forums',
+          highlights: [
+            'Field-grounded keynotes & executive panel discussions',
+            'National and regional forum moderation',
+            'Leadership & career talks for universities and enterprises',
+          ],
+          priceLabel: 'Proposed starting price',
+          priceValue: 'Rp5 million+',
+          ctaLabel: 'Invite as Speaker',
+          whatsappMessage:
+            'Hello Fatrian, I would like to invite you for a Speaking Engagement (Rp5 million+). Here are the event details:',
+          featured: true,
+        },
+        {
+          id: 'corporate-training',
+          level: 'Corporate',
+          levelLabel: 'Corporate · In-House Workshop',
+          title: 'Technical and Commercial Training',
+          subtitle: 'Tailored training for engineering, plant & commercial teams',
+          description:
+            'Structured in-house workshops blending industrial water treatment fundamentals with consultative commercial capabilities.',
+          format: 'In-house Workshop · Online / Onsite',
+          highlights: [
+            'Technical tracks: RO, SWRO, UF, MBR, WTP, WWTP & water reuse',
+            'Commercial tracks: technical sales & value-based solutioning',
+            'Practical case discussions aligned to your facility goals',
+          ],
+          priceLabel: 'Proposed starting price',
+          priceValue: 'Rp15 million+',
+          ctaLabel: 'Consult Training',
+          whatsappMessage:
+            'Hello Fatrian, we would like to discuss a Technical and Commercial Training program for our team (Rp15 million+).',
+          featured: true,
+        },
+      ],
+    },
     portfolio: {
-      kicker: '06. Portofolio & Pencapaian',
-      heading: 'Experience That Makes an Impact',
+      kicker: 'Selected Projects & Impact',
+      heading: 'Executive Track Record & Industry Impact',
       highlightNumber: '80+',
       highlightTitle: 'Industrial Water Treatment Projects Across Southeast Asia',
       highlightDescription:
-        'Pengalaman proyek mencakup beragam tantangan pengolahan air baku, desalinasi, pemurnian air proses, daur ulang air industri, dan pengolahan air limbah di berbagai fasilitas industri.',
+        'Project execution spans raw water treatment, desalination, process water purification, industrial reuse, and wastewater treatment solutions.',
       filters: [
-        { key: 'all', label: 'Semua Dokumentasi' },
-        { key: 'events', label: 'Forum & IdWA' },
-        { key: 'industrial', label: 'Proyek & Lapangan' },
+        { key: 'all', label: 'All Documentation' },
+        { key: 'events', label: 'Forums & IdWA' },
+        { key: 'industrial', label: 'Field & Projects' },
       ],
       items: [
         {
           id: 'water-indonesia-2025',
           filterKey: 'events',
-          category: 'Moderator & Forum Industri',
+          category: 'Moderator & Industry Forum',
           title: 'Moderator – Water Indonesia 2025',
           organizer: 'IdWA x Global Water Partnership Southeast Asia',
-          locationDate: 'JIExpo Kemayoran, Jakarta · 13 September 2025',
+          locationDate: 'JIExpo Kemayoran, Jakarta · September 13, 2025',
           summary:
-            'Memandu sesi seminar "Water Security for Indonesia: From Scarcity to Solutions" bersama Indonesian Water Association (IdWA) dan Global Water Partnership Southeast Asia dalam rangkaian pameran dan forum Water Indonesia 2025.',
+            'Moderated the seminar session "Water Security for Indonesia: From Scarcity to Solutions" organized by the Indonesian Water Association (IdWA) in collaboration with Global Water Partnership Southeast Asia at Water Indonesia 2025.',
           imageUrl: '/src/assets/images/conference_forum_stage_1797305907560.jpg',
           imageAlt:
-            'Ilustrasi panggung forum seminar Water Indonesia 2025 — slot foto dokumentasi moderator Fatrian Rusydy',
+            'Representative Water Indonesia 2025 conference stage — documentation slot for Fatrian Rusydy moderator photo',
           isPlaceholderNote:
-            'Visual representatif panggung forum — foto dokumentasi asli Water Indonesia 2025 akan ditambahkan.',
+            'Representative forum stage visual — official Water Indonesia 2025 documentation photo to be uploaded.',
           externalUrl: 'https://idwa.or.id/',
-          externalLabel: 'Lihat Referensi IdWA',
+          externalLabel: 'View IdWA Reference',
         },
         {
           id: 'idwa-water-engineer',
           filterKey: 'events',
-          category: 'Kegiatan Asosiasi IdWA',
+          category: 'IdWA Association Activities',
           title: 'IdWA Professional Activities — Water Engineer Series',
           organizer: 'Indonesian Water Association (IdWA)',
           locationDate: 'Jakarta · 2025',
           summary:
-            'Keterlibatan aktif bersama IdWA dalam penguatan kapasitas profesional air Indonesia, termasuk koordinasi program Water Engineer 3.0 dan komunikasi strategis organisasi periode 2025–2029.',
+            'Active contribution to capability-building programs within IdWA, including coordination for the Water Engineer 3.0 technical series and serving in Strategic Communication & Digital (2025–2029).',
           imageUrl: '/src/assets/images/membrane_engineering_detail_1797305908305.jpg',
           imageAlt:
-            'Modul membran pengolahan air industri yang menjadi fokus pelatihan teknis IdWA Water Engineer Series',
+            'Industrial water membrane modules featured in IdWA Water Engineer technical capacity programs',
           externalUrl: 'https://idwa.or.id/',
-          externalLabel: 'Kunjungi idwa.or.id',
+          externalLabel: 'Visit idwa.or.id',
         },
         {
           id: 'industrial-site-experience',
           filterKey: 'industrial',
-          category: 'Pengalaman Lapangan & Proyek',
+          category: 'Field & Project Experience',
           title: 'Industrial Site Visit & Project Experience',
-          organizer: '80+ Proyek Air Industri di Asia Tenggara',
+          organizer: '80+ Industrial Water Projects in Southeast Asia',
           locationDate: 'RO · SWRO · UF · MBR · WWTP',
           summary:
-            'Rangkaian implementasi solusi air industri, evaluasi teknis fasilitas existing, serta optimasi sistem membran dan pengolahan limbah di berbagai sektor manufaktur dan utilitas.',
+            'Hands-on industrial water project delivery, site engineering assessments, and membrane & wastewater system optimization across manufacturing and utility facilities.',
           imageUrl: '/src/assets/images/industrial_ro_facility_1797305906826.jpg',
           imageAlt:
-            'Fasilitas sistem pengolahan air Reverse Osmosis industri — slot foto kunjungan lapangan',
+            'Industrial Reverse Osmosis water treatment facility — representative field visit visual slot',
           isPlaceholderNote:
-            'Visual fasilitas RO representatif — foto kunjungan lapangan & proyek akan disuplai kemudian.',
+            'Representative industrial RO visual — approved field & site visit photos to be supplied.',
         },
       ],
-      lightboxClose: 'Tutup pratinjau',
-      lightboxPrev: 'Dokumentasi sebelumnya',
-      lightboxNext: 'Dokumentasi berikutnya',
+      lightboxClose: 'Close preview',
+      lightboxPrev: 'Previous item',
+      lightboxNext: 'Next item',
+    },
+    insights: {
+      kicker: 'Featured Insights',
+      heading: 'Insights on Water, Business & Careers',
+      intro:
+        'Field notes, commercial perspectives, and water career guidance published regularly on LinkedIn.',
+      campaignTitle: '#100HariNulis Writing Campaign',
+      campaignDescription:
+        'A dedicated LinkedIn writing series exploring industrial water treatment realities, Indonesia’s water security, utility governance, and career leadership for engineers.',
+      campaignCta: 'Read Articles on LinkedIn',
+      tracks: [
+        {
+          id: 'tech-water',
+          tag: 'Technology & Operations',
+          title: 'Industrial Water Treatment & Membrane Systems',
+          summary:
+            'Practical perspectives on system design, operational reliability, and lifecycle optimization across RO, SWRO, UF, MBR, and WWTP plants.',
+          focusTopics: ['RO & SWRO', 'UF & MBR', 'WWTP & Water Reuse'],
+          ctaLabel: 'Read on LinkedIn',
+        },
+        {
+          id: 'security-governance',
+          tag: 'Water Security',
+          title: 'Water Security & Industrial Governance',
+          summary:
+            'Examining Indonesia’s water governance landscape, industrial water risk mitigation, and cross-sector sustainability collaboration.',
+          focusTopics: ['Water Security Indonesia', 'Water Governance', 'Sustainability'],
+          ctaLabel: 'Read on LinkedIn',
+        },
+        {
+          id: 'strategy-career',
+          tag: 'Careers & Leadership',
+          title: 'Business Strategy & Water Career Leadership',
+          summary:
+            'Translating engineering capabilities into boardroom value, industrial commercial strategy, and mentoring the next generation of water talent.',
+          focusTopics: ['Water Career', 'Commercial Strategy', 'Leadership'],
+          ctaLabel: 'Read on LinkedIn',
+        },
+      ],
     },
     testimonials: {
-      kicker: '07. Testimoni',
+      kicker: 'Testimonials',
       heading: 'What People Say',
       subtitle:
-        'Perspektif langsung dari mitra kolaborasi, pimpinan global, dan rekan kerja lintas organisasi.',
+        'First-hand perspectives from collaboration partners, global water leaders, and former colleagues.',
       items: [
         {
           id: 'dewi-soemanegara',
-          category: 'Kolaborasi Program & Mentoring',
+          category: 'Program & Mentoring Collaboration',
           author: 'Dewi Fadhilah Soemanegara',
           role: 'Founder',
           organization: 'Aksa Academy Indonesia',
@@ -619,7 +1430,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
         {
           id: 'sampaguita-lamiran',
-          category: 'Kolaborasi Kepemimpinan & Personal Branding',
+          category: 'Leadership & Personal Brand Collaboration',
           author: 'Sampaguita Lamiran',
           role: 'Founder',
           organization: 'The Srikandi Active',
@@ -629,13 +1440,13 @@ export const CONTENT: Record<Language, ContentDictionary> = {
             'Pak Fatrian’s kinesthetic learning style and quick adaptability helped him build confidence in elevating his personal brand. His thirst for growth—while staying grounded—allowed him to expand with clarity and purpose.',
             'Let’s not keep our lights hidden within.',
             'Beyond our collaboration, I feel honoured to witness his journey, especially his dedication to creating impact through the water industry.',
-            'If you\'re seeking a speaker on leadership, change management, or someone deeply rooted in the water industry, I couldn’t recommend Pak Fatrian more.',
+            "If you're seeking a speaker on leadership, change management, or someone deeply rooted in the water industry, I couldn’t recommend Pak Fatrian more.",
             'He’s building more than a presence—he’s creating meaningful influence.',
           ],
         },
         {
           id: 'delroy-hector',
-          category: 'Kepemimpinan Komersial Global',
+          category: 'Global Commercial Leadership',
           author: 'Delroy Hector',
           role: 'Commercial Director Caribbean',
           organization: 'Veolia Water Tech',
@@ -646,7 +1457,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
         {
           id: 'pramudito-aw',
-          category: 'Rekan Praktisi Teknologi Air',
+          category: 'Water Technology Practitioner Peer',
           author: 'Pramudito A. W.',
           role: 'Water & Process Liquid Purification and Separation Enthusiast | Membrane (UF, NF, RO) & Ion Exchange Resin Technology',
           avatarUrl: '/assets/aistudio/image_4fa371bb.png',
@@ -656,7 +1467,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
         {
           id: 'jason-haase',
-          category: 'Rekan Kepemimpinan SUEZ',
+          category: 'SUEZ Leadership Colleague',
           author: 'Jason Haase',
           role: 'Filters & Spiral Wound Membranes Global Product Line Director',
           organization: 'Veolia',
@@ -667,192 +1478,67 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
       ],
     },
-    insights: {
-      kicker: '08. Gagasan & Tulisan',
-      heading: 'Insights on Water, Industry & Leadership',
-      intro:
-        'Catatan lapangan, analisis bisnis industri air, dan refleksi kepemimpinan yang dipublikasikan secara berkala di LinkedIn.',
-      campaignTitle: 'Kampanye Tulisan #100HariNulis',
-      campaignDescription:
-        'Inisiatif konsistensi menulis di LinkedIn yang membahas realita teknis pengolahan air industri, ketahanan air nasional, tata kelola utilitas, serta strategi karier profesional teknik di Indonesia.',
-      campaignCta: 'Ikuti #100HariNulis di LinkedIn',
-      tracks: [
-        {
-          id: 'tech-water',
-          tag: 'Teknologi & Operasi',
-          title: 'Industrial Water Treatment & Membrane Systems',
-          summary:
-            'Pembahasan praktis seputar desain, keandalan operasi, dan optimasi biaya siklus hidup sistem RO, SWRO, UF, MBR, dan WWTP di lingkungan pabrik.',
-          focusTopics: ['RO & SWRO', 'UF & MBR', 'WWTP & Water Reuse'],
-          ctaLabel: 'Read on LinkedIn',
-        },
-        {
-          id: 'security-governance',
-          tag: 'Ketahanan Air',
-          title: 'Water Security & Industrial Governance',
-          summary:
-            'Perspektif tata kelola air Indonesia, risiko kelangkaan air bagi sektor industri, dan peran kolaborasi lintas pemangku kepentingan.',
-          focusTopics: ['Water Security Indonesia', 'Water Governance', 'Industrial Sustainability'],
-          ctaLabel: 'Read on LinkedIn',
-        },
-        {
-          id: 'strategy-career',
-          tag: 'Strategi & Kepemimpinan',
-          title: 'Business Strategy & Water Career Leadership',
-          summary:
-            'Menjembatani bahasa engineering ke keputusan direksi, pengembangan bisnis solusi air, serta pembinaan talenta profesional muda.',
-          focusTopics: ['Business Strategy', 'Leadership', 'Career Development'],
-          ctaLabel: 'Read on LinkedIn',
-        },
-      ],
-    },
-    nusawater: {
-      kicker: '09. Inisiatif Komunitas',
-      heading: 'Nusawater Community',
-      positioning: 'Connecting Indonesia’s Water Professionals.',
-      description:
-        'Nusawater adalah inisiatif untuk menghubungkan para profesional, praktisi, akademisi, dan generasi muda yang memiliki kepedulian terhadap masa depan industri air Indonesia.',
-      pillarsTitle: 'Fokus Kolaborasi Komunitas',
-      pillars: [
-        'Knowledge sharing',
-        'Professional networking',
-        'Career development',
-        'Industrial water insights',
-        'Collaboration opportunities',
-      ],
-      ctaLabel: 'Join Nusawater – Free',
-      whatsappMessage:
-        'Halo Pak Fatrian, saya ingin bergabung dengan komunitas Nusawater (Free). Mohon informasi link atau cara bergabungnya.',
-    },
     contact: {
-      kicker: '10. Hubungi & Kolaborasi',
-      heading: "Let's Build a Water-Secure Future Together.",
+      kicker: 'Contact & Collaboration',
+      heading: 'Let’s Build Careers and Businesses in Water Together',
       subheading:
-        'Mari berkolaborasi untuk membangun masa depan industri air Indonesia yang lebih baik.',
-      topicsLabel: 'Pilih kebutuhan kerja sama untuk pesan WhatsApp otomatis:',
+        'Whether you are looking for career mentoring, team training, speaking engagements, or strategic partnerships—select a topic to start the conversation.',
+      topicsLabel: 'Select an inquiry topic:',
       topics: [
         {
-          id: 'speaker',
-          label: 'Speaker & Moderator Invitation',
+          id: 'career-program',
+          label: 'Masterclass / Accelerator',
           message:
-            'Halo Pak Fatrian, saya ingin berdiskusi mengenai undangan sebagai Speaker/Moderator untuk acara kami.',
+            'Hello Fatrian, I am interested in your water career programs (Masterclass / Toolkit / Accelerator). Please share more details.',
+        },
+        {
+          id: 'mentoring',
+          label: 'Mentoring / Interview Prep',
+          message:
+            'Hello Fatrian, I would like to book a 1-on-1 Career Mentoring or Interview Preparation session.',
+        },
+        {
+          id: 'speaking',
+          label: 'Speaking Engagement',
+          message:
+            'Hello Fatrian, I would like to discuss inviting you as a Speaker/Moderator for our upcoming event.',
         },
         {
           id: 'training',
           label: 'Corporate Training',
           message:
-            'Halo Pak Fatrian, saya ingin berdiskusi mengenai kebutuhan Corporate Training pengolahan air industri di perusahaan kami.',
-        },
-        {
-          id: 'mentoring',
-          label: 'Professional Mentoring',
-          message:
-            'Halo Pak Fatrian, saya ingin menjadwalkan sesi Professional Mentoring terkait pengembangan karier di industri air.',
+            'Hello Fatrian, I would like to discuss a Technical and Commercial Training program for our company team.',
         },
         {
           id: 'partnership',
           label: 'Strategic Partnership',
           message:
-            'Halo Pak Fatrian, saya ingin berdiskusi mengenai peluang Strategic Partnership di sektor air industri.',
-        },
-        {
-          id: 'collaboration',
-          label: 'Industry Collaboration',
-          message:
-            'Halo Pak Fatrian, saya ingin berdiskusi mengenai peluang Industry Collaboration dan ekosistem air Indonesia.',
+            'Hello Fatrian, I would like to explore Strategic Partnership opportunities in the industrial water sector.',
         },
       ],
-      whatsappButtonLabel: 'Diskusi via WhatsApp',
-      directChannelsLabel: 'Kanal Komunikasi Resmi',
+      whatsappButtonLabel: 'Message via WhatsApp',
+      directChannelsLabel: 'Official Channels',
       whatsappTitle: 'WhatsApp Direct',
-      socialLabel: 'Jejaring Profesional',
+      socialLabel: 'Professional Networks',
       availabilityNote:
-        'Tidak perlu mengisi formulir panjang. Klik topik di atas untuk langsung terhubung via WhatsApp.',
+        'No lengthy forms required. Select a topic above to open a tailored WhatsApp message immediately.',
     },
-    footer: {
-      tagline: "Solution Architect for Indonesia's Industrial Water · Jakarta, Indonesia",
-      copyright: '© 2026 Fatrian Rusydy. Hak cipta dilindungi.',
-      navigationTitle: 'Navigasi',
-      connectTitle: 'Terhubung',
-    },
-    floatingWhatsapp: {
-      label: 'WhatsApp',
-      defaultMessage:
-        'Halo Pak Fatrian, saya ingin berdiskusi mengenai peluang kerja sama dan layanan profesional.',
-    },
-  },
-  en: {
-    meta: {
-      langName: 'English',
-      title: "Fatrian Rusydy | Solution Architect for Indonesia's Industrial Water",
-    },
-    nav: {
-      items: [
-        { id: 'home', label: 'Home', href: '#home' },
-        { id: 'about', label: 'About', href: '#about' },
-        { id: 'expertise', label: 'Expertise', href: '#expertise' },
-        { id: 'services', label: 'Services', href: '#services' },
-        { id: 'experience', label: 'Experience', href: '#experience' },
-        { id: 'portfolio', label: 'Portfolio', href: '#portfolio' },
-        { id: 'insights', label: 'Insights', href: '#insights' },
-        { id: 'contact', label: 'Contact', href: '#contact' },
-      ],
-      connectCta: "Let's Connect",
-      openMenuLabel: 'Open navigation menu',
-      closeMenuLabel: 'Close navigation menu',
-    },
-    hero: {
-      eyebrow: 'Jakarta, Indonesia · Executive Profile',
-      name: 'FATRIAN RUSYDY',
-      positioning: "Solution Architect for Indonesia's Industrial Water",
-      tagline: 'Bridging Water Technology, Industrial Solutions & Business Strategy.',
-      quote:
-        '"Building smarter industrial water solutions for a more water-secure Indonesia."',
-      roles: [
-        'CEO, NIRA (PT Energi Jaya Inovasi)',
-        'Strategic Communication & Digital, Indonesian Water Association (IdWA) 2025–2029',
-        'Founder, Nusawater',
-      ],
-      primaryCta: 'Invite as Speaker',
-      primaryCtaMessage:
-        'Hello Fatrian, I would like to invite you as a speaker/moderator for our upcoming event.',
-      secondaryCta: 'Explore Profile',
-      portraitSlotLabel: 'Professional Portrait',
-      portraitCaptionRole: 'CEO NIRA · IdWA · Founder Nusawater',
-      highlights: [
-        {
-          value: '17+',
-          label: 'Years of Experience',
-          context: 'Industrial water engineering & commercial leadership',
-        },
-        {
-          value: '80+',
-          label: 'Industrial Water Projects',
-          context: 'Delivered across diverse industrial facilities',
-        },
-        {
-          value: '10',
-          label: 'Organizations',
-          context: 'Multinational corporations, national firms & associations',
-        },
-        {
-          value: 'Southeast Asia',
-          label: 'Regional Experience',
-          context: 'Cross-border project & commercial leadership',
-        },
-      ],
-    },
-    about: {
-      kicker: '01. Executive Profile',
-      heading: 'Bridging Water Engineering Complexity with Strategic Business Decisions',
+    aboutPage: {
+      backLabel: 'Back to Home',
+      kicker: 'About · Industrial Water Business Leader',
+      heading: 'Fatrian Rusydy — The Water Career Guy',
+      lead: 'Bridging water technology engineering, commercial business leadership, and talent development for the future of water.',
       paragraphs: [
-        'Fatrian Rusydy is an ITB-trained Chemical Engineer and MBA graduate with 17+ years of experience in industrial water treatment.',
-        'Throughout his career, he has contributed to 10 organizations, including Nalco, GE Water, SUEZ, and Gradiant.',
-        "Currently serving as CEO of NIRA, he is also actively contributing to Indonesia's water industry ecosystem through the Indonesian Water Association (IdWA).",
-        'Combining technical expertise in Reverse Osmosis (RO), Seawater Reverse Osmosis (SWRO), Ultrafiltration (UF), Membrane Bioreactor (MBR), and Wastewater Treatment Plants (WWTP), Fatrian bridges complex water technologies with business needs and strategic decision-making.',
+        'Fatrian Rusydy is an ITB-trained Chemical Engineer, MBA graduate (University of the People), and PMP-certified water leader with 17+ years of experience in industrial water treatment.',
+        'Throughout his career, he has contributed to 10 organizations—including BASF / Cognis, Nalco Indonesia, Tetra Pak, GE Water, SUEZ, Gradiant, and currently leading NIRA (PT Energi Jaya Inovasi) as CEO.',
+        'Beyond corporate leadership, he actively strengthens Indonesia’s water ecosystem as Strategic Communication & Digital at the Indonesian Water Association (IdWA, 2025–2029) and as the Founder of Nusawater.',
       ],
       profileCardTitle: 'Leadership Snapshot',
       profileDetails: [
+        {
+          label: 'Public Persona',
+          value: 'The Water Career Guy',
+        },
         {
           label: 'Executive Role',
           value: 'CEO, NIRA (PT Energi Jaya Inovasi)',
@@ -863,17 +1549,24 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           value: 'Strategic Communication & Digital, IdWA (2025–2029)',
           logoKey: 'idwa',
         },
-        { label: 'Community Initiative', value: 'Founder, Nusawater' },
-        { label: 'Academic & Credential', value: 'B.Eng. Chemical Engineering (ITB) · MBA · PMP' },
-        { label: 'Location', value: 'Jakarta, Indonesia' },
+        {
+          label: 'Community Platform',
+          value: 'Founder, Nusawater',
+        },
+        {
+          label: 'Academic & Credential',
+          value: 'B.Eng. Chemical Engineering (ITB) · MBA · PMP',
+        },
+        {
+          label: 'Location',
+          value: 'Jakarta, Indonesia',
+        },
       ],
-    },
-    visionMission: {
-      kicker: '02. Vision & Mission',
-      heading: 'Strategic Direction for Water Security',
       visionLabel: 'Vision',
       visionStatement: '"Making Indonesia a global leader in water security."',
-      missionLabel: 'Mission',
+      missionLabel: 'Long-Term Mission',
+      longTermMission:
+        'Developing the people and businesses that will shape the future of water.',
       missions: [
         {
           number: '01',
@@ -888,15 +1581,19 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           text: 'Developing the next generation of Indonesian water professionals.',
         },
       ],
-      visualCaption: 'Water Security Architecture & Industrial Membrane Infrastructure',
+      ctaHeading: 'Ready to Learn or Collaborate?',
+      ctaDescription:
+        'Head back to the homepage to grab the Free Water Career Roadmap, explore mentoring & the Accelerator, or reach out for speaking and corporate training.',
+      ctaPrimary: 'Explore Programs on Home',
+      ctaSecondary: 'Message via WhatsApp',
     },
     expertise: {
-      kicker: '03. Core Capabilities',
+      kicker: 'Technical & Business Competencies',
       heading: 'Areas of Expertise',
       intro:
         'Combining process engineering depth across water and wastewater treatment with commercial leadership, project delivery, and ecosystem building.',
       technical: {
-        title: 'Technical Expertise',
+        title: 'Technical Competencies',
         description:
           'System architecture, technical evaluation, and execution across raw water treatment, desalination, industrial reuse, and wastewater facilities.',
         items: [
@@ -926,93 +1623,9 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         ],
       },
     },
-    services: {
-      kicker: '04. Advisory & Engagement',
-      heading: 'How We Can Work Together',
-      intro:
-        'Structured professional engagements for conference organizers, industrial plant teams, corporate leaders, and emerging water professionals.',
-      pricingNote:
-        'Note: Listed fees represent starting rates. Final scope, custom curriculum, and scheduling are agreed directly via WhatsApp.',
-      items: [
-        {
-          id: 'speaker',
-          index: '01',
-          category: 'Conferences & Forums',
-          title: 'Speaker & Moderator',
-          subtitle: 'Keynote / Panel Moderator',
-          description:
-            'Seminars, Panel Discussions, Corporate Conferences, and Industry Forums covering industrial water technology, water security, and sustainability strategy.',
-          priceLabel: 'Starting from',
-          priceValue: 'Rp5,000,000 / session',
-          ctaLabel: 'Invite as Speaker',
-          whatsappMessage:
-            'Hello Fatrian, I would like to invite you as a Speaker/Moderator for our upcoming event. Here are the event details:',
-        },
-        {
-          id: 'training',
-          index: '02',
-          category: 'Enterprise & Plant Teams',
-          title: 'Corporate Training',
-          subtitle: 'In-house Technical Water Treatment Training',
-          description:
-            'Tailored technical training for engineering teams, plant operators, and utility managers aligned with your facility’s treatment systems.',
-          topics: ['RO', 'UF', 'MBR', 'WTP', 'WWTP', 'Industrial Water Management'],
-          priceLabel: 'Starting from',
-          priceValue: 'Rp15,000,000 / day',
-          ctaLabel: 'Consult Training',
-          whatsappMessage:
-            'Hello Fatrian, I would like to consult on an in-house Corporate Water Treatment Training program for our company.',
-        },
-        {
-          id: 'mentoring',
-          index: '03',
-          category: 'Career Advisory',
-          title: 'Professional Mentoring',
-          subtitle: 'Water Industry Career Mentoring',
-          description:
-            'Focused 1-on-1 mentoring to navigate engineering, project, and commercial career tracks in the national and multinational water sector.',
-          duration: 'Duration: 60 minutes',
-          priceLabel: 'Starting from',
-          priceValue: 'Rp500,000',
-          ctaLabel: 'Book Mentoring',
-          whatsappMessage:
-            'Hello Fatrian, I would like to book a 60-minute Professional Mentoring session for my career in the water industry.',
-        },
-        {
-          id: 'interview',
-          index: '04',
-          category: 'Executive Readiness',
-          title: 'Interview Preparation',
-          subtitle: 'Professional Interview Preparation',
-          description:
-            'Targeted coaching and mock interview practice for engineering, technical sales, project management, and leadership roles.',
-          duration: 'Duration: 60 minutes',
-          priceLabel: 'Starting from',
-          priceValue: 'Rp750,000',
-          ctaLabel: 'Prepare Interview',
-          whatsappMessage:
-            'Hello Fatrian, I would like to book a 60-minute Interview Preparation session.',
-        },
-        {
-          id: 'nusawater',
-          index: '05',
-          category: 'Ecosystem & Network',
-          title: 'Nusawater Community',
-          subtitle: 'Indonesian Water Professionals Community',
-          description:
-            'A collaborative network connecting practitioners, academics, and young professionals committed to advancing Indonesia’s water sector.',
-          priceLabel: 'Membership',
-          priceValue: 'FREE',
-          ctaLabel: 'Join Nusawater',
-          whatsappMessage:
-            'Hello Fatrian, I would like to join the Nusawater community. Please share the community access details.',
-          isCommunity: true,
-        },
-      ],
-    },
     experience: {
-      kicker: '05. Track Record',
-      heading: 'Professional Journey & Credentials',
+      kicker: 'Career Track Record',
+      heading: 'Detailed Career Timeline & Credentials',
       timelineTitle: 'Career Timeline (2009 – Present)',
       credentialsTitle: 'Education & Certifications',
       career: [
@@ -1090,246 +1703,9 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
       ],
     },
-    portfolio: {
-      kicker: '06. Portfolio & Impact',
-      heading: 'Experience That Makes an Impact',
-      highlightNumber: '80+',
-      highlightTitle: 'Industrial Water Treatment Projects Across Southeast Asia',
-      highlightDescription:
-        'Project execution spans complex industrial water treatment challenges, desalination, process water purification, industrial reuse, and wastewater treatment solutions.',
-      filters: [
-        { key: 'all', label: 'All Documentation' },
-        { key: 'events', label: 'Forums & IdWA' },
-        { key: 'industrial', label: 'Field & Projects' },
-      ],
-      items: [
-        {
-          id: 'water-indonesia-2025',
-          filterKey: 'events',
-          category: 'Moderator & Industry Forum',
-          title: 'Moderator – Water Indonesia 2025',
-          organizer: 'IdWA x Global Water Partnership Southeast Asia',
-          locationDate: 'JIExpo Kemayoran, Jakarta · September 13, 2025',
-          summary:
-            'Moderated the seminar session "Water Security for Indonesia: From Scarcity to Solutions" organized by the Indonesian Water Association (IdWA) in collaboration with Global Water Partnership Southeast Asia at Water Indonesia 2025.',
-          imageUrl: '/src/assets/images/conference_forum_stage_1797305907560.jpg',
-          imageAlt:
-            'Representative Water Indonesia 2025 conference stage — documentation slot for Fatrian Rusydy moderator photo',
-          isPlaceholderNote:
-            'Representative forum stage visual — official Water Indonesia 2025 documentation photo to be uploaded.',
-          externalUrl: 'https://idwa.or.id/',
-          externalLabel: 'View IdWA Reference',
-        },
-        {
-          id: 'idwa-water-engineer',
-          filterKey: 'events',
-          category: 'IdWA Association Activities',
-          title: 'IdWA Professional Activities — Water Engineer Series',
-          organizer: 'Indonesian Water Association (IdWA)',
-          locationDate: 'Jakarta · 2025',
-          summary:
-            'Active contribution to capability-building programs within IdWA, including coordination for the Water Engineer 3.0 technical series and serving in Strategic Communication & Digital (2025–2029).',
-          imageUrl: '/src/assets/images/membrane_engineering_detail_1797305908305.jpg',
-          imageAlt:
-            'Industrial water membrane modules featured in IdWA Water Engineer technical capacity programs',
-          externalUrl: 'https://idwa.or.id/',
-          externalLabel: 'Visit idwa.or.id',
-        },
-        {
-          id: 'industrial-site-experience',
-          filterKey: 'industrial',
-          category: 'Field & Project Experience',
-          title: 'Industrial Site Visit & Project Experience',
-          organizer: '80+ Industrial Water Projects in Southeast Asia',
-          locationDate: 'RO · SWRO · UF · MBR · WWTP',
-          summary:
-            'Hands-on industrial water project delivery, site engineering assessments, and membrane & wastewater system optimization across manufacturing and utility facilities.',
-          imageUrl: '/src/assets/images/industrial_ro_facility_1797305906826.jpg',
-          imageAlt:
-            'Industrial Reverse Osmosis water treatment facility — representative field visit visual slot',
-          isPlaceholderNote:
-            'Representative industrial RO visual — approved field & site visit photos to be supplied.',
-        },
-      ],
-      lightboxClose: 'Close preview',
-      lightboxPrev: 'Previous item',
-      lightboxNext: 'Next item',
-    },
-    testimonials: {
-      kicker: '07. Endorsements',
-      heading: 'What People Say',
-      subtitle:
-        'First-hand perspectives from collaboration partners, global water leaders, and former colleagues.',
-      items: [
-        {
-          id: 'dewi-soemanegara',
-          category: 'Program & Mentoring Collaboration',
-          author: 'Dewi Fadhilah Soemanegara',
-          role: 'Founder',
-          organization: 'Aksa Academy Indonesia',
-          avatarUrl: '/assets/aistudio/image_34728631.png',
-          featured: true,
-          paragraphs: [
-            'Working with Fatrian Rusydy on the Aksa Academy x The Srikandi Active webinar project has been such a rewarding experience. From the very start, it was clear that he’s not just an expert in commercial and engineering, but also someone who genuinely cares about sharing knowledge and empowering others.',
-            'As the Commercial Head of Water at NIRA, Fatrian brings a unique perspective, having worked across multiple industries before fully stepping into the water sector. His ability to bridge engineering, business, and leadership makes him a strong advocate for sustainable solutions and career growth.',
-            'Beyond his technical expertise, Fatrian is a natural mentor. In his session on Becoming a Magnetic Talent, he didn’t just talk about career growth; he made it practical, relatable, and actionable. Working with him on this project, I saw firsthand how committed he is to helping others grow, not just in their careers but also in their confidence and mindset.',
-            'If you’re looking for someone who understands water security, leadership, and career transformation, Fatrian is someone worth knowing. His dedication to his field and his generosity in sharing knowledge make him a standout leader and collaborator.',
-          ],
-        },
-        {
-          id: 'sampaguita-lamiran',
-          category: 'Leadership & Personal Brand Collaboration',
-          author: 'Sampaguita Lamiran',
-          role: 'Founder',
-          organization: 'The Srikandi Active',
-          avatarUrl: '/assets/aistudio/image_14948eef.png',
-          featured: true,
-          paragraphs: [
-            'Pak Fatrian’s kinesthetic learning style and quick adaptability helped him build confidence in elevating his personal brand. His thirst for growth—while staying grounded—allowed him to expand with clarity and purpose.',
-            'Let’s not keep our lights hidden within.',
-            'Beyond our collaboration, I feel honoured to witness his journey, especially his dedication to creating impact through the water industry.',
-            'If you\'re seeking a speaker on leadership, change management, or someone deeply rooted in the water industry, I couldn’t recommend Pak Fatrian more.',
-            'He’s building more than a presence—he’s creating meaningful influence.',
-          ],
-        },
-        {
-          id: 'delroy-hector',
-          category: 'Global Commercial Leadership',
-          author: 'Delroy Hector',
-          role: 'Commercial Director Caribbean',
-          organization: 'Veolia Water Tech',
-          avatarUrl: '/assets/aistudio/image_3708f2d5.png',
-          paragraphs: [
-            'Fatrian, is a real asset in any business. He is both customer and commercially focused and drives results. He is also very personable and a pleasure to work with. To drive and support growth in Water and Waste Water treatment he pro-actively sought customer, colleague, channel partners and market feedback, using this to partner with Sales Leadership, Commercial Engineering, Regional and Global Business Leaders to: develop, deliver and promote profitable propositions and enhance both the customer and business growth through a period of significant market and brand growth.',
-          ],
-        },
-        {
-          id: 'pramudito-aw',
-          category: 'Water Technology Practitioner Peer',
-          author: 'Pramudito A. W.',
-          role: 'Water & Process Liquid Purification and Separation Enthusiast | Membrane (UF, NF, RO) & Ion Exchange Resin Technology',
-          avatarUrl: '/assets/aistudio/image_4fa371bb.png',
-          paragraphs: [
-            'Fatrian is a hard worker with high determination. He can think strategically, act technically, open minded, and has a good communication skills. He can work as a team as well as a leader. I believe that he will always do the best for both his career & life.',
-          ],
-        },
-        {
-          id: 'jason-haase',
-          category: 'SUEZ Leadership Colleague',
-          author: 'Jason Haase',
-          role: 'Filters & Spiral Wound Membranes Global Product Line Director',
-          organization: 'Veolia',
-          avatarUrl: '/assets/aistudio/image_7e726aa0.png',
-          paragraphs: [
-            'Fatrian was a strong part of the SUEZ team in the time I worked with him - greatly appreciated his consistent professionalism, work ethic, and ability to learn quickly!',
-          ],
-        },
-      ],
-    },
-    insights: {
-      kicker: '08. Thought Leadership',
-      heading: 'Insights on Water, Industry & Leadership',
-      intro:
-        'Field notes, commercial perspectives, and industry reflections published regularly on LinkedIn.',
-      campaignTitle: '#100HariNulis Writing Campaign',
-      campaignDescription:
-        'A dedicated LinkedIn writing series exploring industrial water treatment realities, Indonesia’s water security, utility governance, and career leadership for engineers.',
-      campaignCta: 'Follow #100HariNulis on LinkedIn',
-      tracks: [
-        {
-          id: 'tech-water',
-          tag: 'Technology & Operations',
-          title: 'Industrial Water Treatment & Membrane Systems',
-          summary:
-            'Practical perspectives on system design, operational reliability, and lifecycle optimization across RO, SWRO, UF, MBR, and WWTP plants.',
-          focusTopics: ['RO & SWRO', 'UF & MBR', 'WWTP & Water Reuse'],
-          ctaLabel: 'Read on LinkedIn',
-        },
-        {
-          id: 'security-governance',
-          tag: 'Water Security',
-          title: 'Water Security & Industrial Governance',
-          summary:
-            'Examining Indonesia’s water governance landscape, industrial water risk mitigation, and cross-sector sustainability collaboration.',
-          focusTopics: ['Water Security Indonesia', 'Water Governance', 'Industrial Sustainability'],
-          ctaLabel: 'Read on LinkedIn',
-        },
-        {
-          id: 'strategy-career',
-          tag: 'Strategy & Leadership',
-          title: 'Business Strategy & Water Career Leadership',
-          summary:
-            'Translating engineering capabilities into boardroom value, industrial commercial strategy, and mentoring the next generation of water talent.',
-          focusTopics: ['Business Strategy', 'Leadership', 'Career Development'],
-          ctaLabel: 'Read on LinkedIn',
-        },
-      ],
-    },
-    nusawater: {
-      kicker: '09. Community Initiative',
-      heading: 'Nusawater Community',
-      positioning: 'Connecting Indonesia’s Water Professionals.',
-      description:
-        'Nusawater is an initiative designed to connect professionals, practitioners, academics, and young talents who share a commitment to the future of Indonesia’s water industry.',
-      pillarsTitle: 'Community Pillars',
-      pillars: [
-        'Knowledge sharing',
-        'Professional networking',
-        'Career development',
-        'Industrial water insights',
-        'Collaboration opportunities',
-      ],
-      ctaLabel: 'Join Nusawater – Free',
-      whatsappMessage:
-        'Hello Fatrian, I would like to join the Nusawater community (Free). Please share how I can get started.',
-    },
-    contact: {
-      kicker: '10. Connect & Collaborate',
-      heading: "Let's Build a Water-Secure Future Together.",
-      subheading:
-        "Let's collaborate to build a stronger, more resilient future for Indonesia's industrial water ecosystem.",
-      topicsLabel: 'Select an engagement topic to pre-fill your WhatsApp message:',
-      topics: [
-        {
-          id: 'speaker',
-          label: 'Speaker & Moderator Invitation',
-          message:
-            'Hello Fatrian, I would like to discuss inviting you as a Speaker/Moderator for our upcoming event.',
-        },
-        {
-          id: 'training',
-          label: 'Corporate Training',
-          message:
-            'Hello Fatrian, I would like to discuss an in-house Corporate Water Training program for our team.',
-        },
-        {
-          id: 'mentoring',
-          label: 'Professional Mentoring',
-          message:
-            'Hello Fatrian, I would like to schedule a Professional Mentoring session regarding a career in the water industry.',
-        },
-        {
-          id: 'partnership',
-          label: 'Strategic Partnership',
-          message:
-            'Hello Fatrian, I would like to explore Strategic Partnership opportunities in the industrial water sector.',
-        },
-        {
-          id: 'collaboration',
-          label: 'Industry Collaboration',
-          message:
-            "Hello Fatrian, I would like to discuss Industry Collaboration opportunities for Indonesia's water ecosystem.",
-        },
-      ],
-      whatsappButtonLabel: 'Message via WhatsApp',
-      directChannelsLabel: 'Official Channels',
-      whatsappTitle: 'WhatsApp Direct',
-      socialLabel: 'Professional Networks',
-      availabilityNote:
-        'No lengthy forms required. Select a topic above to open a tailored WhatsApp conversation immediately.',
-    },
     footer: {
-      tagline: "Solution Architect for Indonesia's Industrial Water · Jakarta, Indonesia",
+      tagline: 'The Water Career Guy · Industrial Water Business Leader · Building Careers and Businesses in Water.',
+      mission: 'Developing the people and businesses that will shape the future of water.',
       copyright: '© 2026 Fatrian Rusydy. All rights reserved.',
       navigationTitle: 'Navigation',
       connectTitle: 'Connect',
@@ -1337,7 +1713,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
     floatingWhatsapp: {
       label: 'WhatsApp',
       defaultMessage:
-        'Hello Fatrian, I would like to discuss collaboration opportunities and your professional services.',
+        'Hello Fatrian, I would like to discuss water career programs, speaking, corporate training, or collaboration.',
     },
   },
 };

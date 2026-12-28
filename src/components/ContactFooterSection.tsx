@@ -1,110 +1,39 @@
 import { useState } from 'react';
 import {
   ArrowUpRight,
-  Check,
   Linkedin,
   Instagram,
   Facebook,
   MessageCircle,
-  Users,
 } from 'lucide-react';
-import { ContentDictionary } from '../data/content';
+import { ContentDictionary, NavItem, PageRoute } from '../data/content';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { MonogramFR } from './MonogramFR';
 import { WhatsAppCta } from './WhatsAppCta';
 
-interface NusawaterAndContactSectionProps {
-  nusawater: ContentDictionary['nusawater'];
+interface ContactFooterSectionProps {
   contact: ContentDictionary['contact'];
   footer: ContentDictionary['footer'];
-  navItems: ContentDictionary['nav']['items'];
+  navItems: NavItem[];
+  onNavigate: (target: PageRoute, sectionId?: string) => void;
 }
 
-export function NusawaterAndContactSection({
-  nusawater,
+export function ContactFooterSection({
   contact,
   footer,
   navItems,
-}: NusawaterAndContactSectionProps) {
+  onNavigate,
+}: ContactFooterSectionProps) {
   const [selectedTopicId, setSelectedTopicId] = useState(
-    contact.topics[0]?.id ?? 'speaker'
+    contact.topics[0]?.id ?? 'career-program'
   );
 
   const selectedTopic =
     contact.topics.find((t) => t.id === selectedTopicId) ?? contact.topics[0];
 
-  const communityUrl = SITE_CONFIG.contact.nusawaterCommunityUrl;
-
   return (
     <>
-      {/* NUSAWATER COMMUNITY SECTION */}
-      <section
-        id="nusawater"
-        className="bg-[#F5F8FA] border-b border-[#E5EAF0] py-16 sm:py-20 lg:py-24"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white border border-[#E5EAF0] rounded-2xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7">
-              <p className="text-xs sm:text-sm font-semibold text-[#0B7A72] tracking-wide">
-                {nusawater.kicker}
-              </p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0B2545]">
-                {nusawater.heading}
-              </h2>
-              <p className="mt-2 text-lg font-semibold text-[#0B7A72]">
-                {nusawater.positioning}
-              </p>
-              <p className="mt-4 text-base text-[#172B3A] leading-relaxed max-w-2xl">
-                {nusawater.description}
-              </p>
-
-              <div className="mt-8">
-                {communityUrl ? (
-                  <a
-                    href={communityUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#0B2545] text-white font-semibold text-sm sm:text-base hover:bg-[#13A89E] transition-colors whitespace-nowrap"
-                  >
-                    <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>{nusawater.ctaLabel}</span>
-                    <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <WhatsAppCta
-                    label={nusawater.ctaLabel}
-                    message={nusawater.whatsappMessage}
-                    variant="navy"
-                    size="lg"
-                  />
-                )}
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8">
-              <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#0B2545] pb-4 border-b border-[#E5EAF0]">
-                {nusawater.pillarsTitle}
-              </h3>
-              <ul className="mt-5 space-y-3.5">
-                {nusawater.pillars.map((pillar) => (
-                  <li
-                    key={pillar}
-                    className="flex items-center gap-3 text-sm sm:text-base font-medium text-[#172B3A]"
-                  >
-                    <Check
-                      className="w-4 h-4 text-[#13A89E] shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{pillar}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT & CALL TO ACTION SECTION */}
+      {/* SECTION 11: CONTACT & COLLABORATION */}
       <section
         id="contact"
         className="bg-[#0B2545] text-white py-16 sm:py-20 lg:py-24"
@@ -112,7 +41,7 @@ export function NusawaterAndContactSection({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-7">
-              <p className="text-xs sm:text-sm font-semibold text-[#5EEAD4] tracking-wide">
+              <p className="text-xs sm:text-sm font-semibold text-[#5EEAD4]">
                 {contact.kicker}
               </p>
               <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
@@ -135,7 +64,7 @@ export function NusawaterAndContactSection({
                         key={topic.id}
                         type="button"
                         onClick={() => setSelectedTopicId(topic.id)}
-                        className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors duration-150 cursor-pointer ${
+                        className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors duration-150 cursor-pointer whitespace-nowrap ${
                           isActive
                             ? 'bg-[#13A89E] border-[#13A89E] text-white'
                             : 'bg-white/5 border-white/15 text-white/85 hover:border-white/40 hover:bg-white/10'
@@ -164,7 +93,7 @@ export function NusawaterAndContactSection({
             {/* Direct Channels & Social Links */}
             <div className="lg:col-span-5 bg-white/5 border border-white/15 rounded-2xl p-6 sm:p-8 space-y-6">
               <div>
-                <p className="text-xs font-semibold tracking-wide text-[#5EEAD4]">
+                <p className="text-xs font-semibold text-[#5EEAD4]">
                   {contact.directChannelsLabel}
                 </p>
                 <div className="mt-4 flex items-center gap-3.5">
@@ -186,7 +115,7 @@ export function NusawaterAndContactSection({
               </div>
 
               <div className="pt-6 border-t border-white/15">
-                <p className="text-xs font-semibold tracking-wide text-[#5EEAD4] mb-4">
+                <p className="text-xs font-semibold text-[#5EEAD4] mb-4">
                   {contact.socialLabel}
                 </p>
                 <ul className="space-y-3">
@@ -259,8 +188,11 @@ export function NusawaterAndContactSection({
                   FATRIAN RUSYDY
                 </span>
               </div>
-              <p className="mt-3 text-xs sm:text-sm text-white/65 leading-relaxed">
+              <p className="mt-3 text-xs sm:text-sm text-white/75 leading-relaxed">
                 {footer.tagline}
+              </p>
+              <p className="mt-1.5 text-xs text-white/55 leading-relaxed">
+                {footer.mission}
               </p>
             </div>
 
@@ -272,7 +204,17 @@ export function NusawaterAndContactSection({
                 {navItems.map((item) => (
                   <a
                     key={item.id}
-                    href={item.href}
+                    href={
+                      item.target === 'about'
+                        ? '#/about'
+                        : item.sectionId
+                          ? `#${item.sectionId}`
+                          : '#/'
+                    }
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.target, item.sectionId);
+                    }}
                     className="text-white/65 hover:text-[#5EEAD4] transition-colors"
                   >
                     {item.label}

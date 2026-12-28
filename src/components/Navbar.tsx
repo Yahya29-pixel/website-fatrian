@@ -1,17 +1,19 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { ContentDictionary, Language } from '../data/content';
+import { ContentDictionary, Language, NavItem, PageRoute } from '../data/content';
 import { MonogramFR } from './MonogramFR';
 import { WhatsAppCta } from './WhatsAppCta';
 
 interface NavbarProps {
   lang: Language;
   onToggleLang: (lang: Language) => void;
+  currentPage: PageRoute;
+  onNavigate: (target: PageRoute, sectionId?: string) => void;
   content: ContentDictionary['nav'];
   whatsappMessage: string;
 }
 
-function FlagIndonesia({ className = 'w-4 h-[11px]' }: { className?: string }) {
+function FlagIndonesia({ className = 'w-5 h-[14px]' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 16"
@@ -24,7 +26,7 @@ function FlagIndonesia({ className = 'w-4 h-[11px]' }: { className?: string }) {
   );
 }
 
-function FlagUK({ className = 'w-4 h-[11px]' }: { className?: string }) {
+function FlagUK({ className = 'w-5 h-[14px]' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 16"
@@ -40,13 +42,7 @@ function FlagUK({ className = 'w-4 h-[11px]' }: { className?: string }) {
   );
 }
 
-interface LanguageOption {
-  code: Language;
-  label: string;
-  ariaLabel: string;
-}
-
-const LANGUAGE_OPTIONS: LanguageOption[] = [
+const LANGUAGE_OPTIONS: { code: Language; label: string; ariaLabel: string }[] = [
   { code: 'id', label: 'Indonesia', ariaLabel: 'Bahasa Indonesia' },
   { code: 'en', label: 'Inggris', ariaLabel: 'Bahasa Inggris' },
 ];
@@ -54,6 +50,8 @@ const LANGUAGE_OPTIONS: LanguageOption[] = [
 export function Navbar({
   lang,
   onToggleLang,
+  currentPage,
+  onNavigate,
   content,
   whatsappMessage,
 }: NavbarProps) {
@@ -68,8 +66,17 @@ export function Navbar({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleNavClick = () => {
+  const handleLinkClick = (item: NavItem) => {
     setMobileOpen(false);
+    onNavigate(item.target, item.sectionId);
+  };
+
+  const getHref = (item: NavItem) =>
+    item.target === 'about' ? '#/about' : item.sectionId ? `#${item.sectionId}` : '#/';
+
+  const isNavItemActive = (item: NavItem) => {
+    if (item.target === 'about') return currentPage === 'about';
+    return currentPage === 'home' && item.id === 'home';
   };
 
   return (
@@ -80,10 +87,15 @@ export function Navbar({
           : 'bg-white border-[#E5EAF0]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 xl:gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
-          href="#home"
+          href="#/"
+          onClick={(e) => {
+            e.preventDefault();
+            setMobileOpen(false);
+            onNavigate('home', 'home');
+          }}
           className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#13A89E] rounded-md"
         >
           <MonogramFR variant="navy" size="sm" />
@@ -92,24 +104,36 @@ export function Navbar({
           </span>
         </a>
 
-        {/* Zone 2: Clean single-line text navigation */}
+        {/* Zone 2: Clean single-line 5-item navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-3.5 xl:gap-4"
+          className="hidden lg:flex items-center gap-7"
         >
-          {content.items.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              className="text-[13px] xl:text-sm font-medium text-[#172B3A]/80 hover:text-[#0B2545] relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1.5px] after:bg-[#13A89E] hover:after:w-full after:transition-all after:duration-200"
-            >
-              {item.label}
-            </a>
-          ))}
+          {content.items.map((item) => {
+            const active = isNavItemActive(item);
+            return (
+              <a
+                key={item.id}
+                href={getHref(item)}
+                aria-current={active ? 'page' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick(item);
+                }}
+                className={`text-sm font-medium relative py-1 whitespace-nowrap shrink-0 transition-colors duration-150 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-[#13A89E] after:transition-all after:duration-200 ${
+                  active
+                    ? 'text-[#0B2545] after:w-full'
+                    : 'text-[#172B3A]/80 hover:text-[#0B2545] after:w-0 hover:after:w-full'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: Language Switcher & Primary Action */}
-        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+        {/* Zone 3: Flag-only Language Switcher & Primary Action */}
+        <div className="flex items-center gap-3 shrink-0">
           <div
             role="group"
             aria-label={lang === 'id' ? 'Pilihan bahasa' : 'Language selector'}
@@ -164,17 +188,28 @@ export function Navbar({
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-[#E5EAF0] bg-white px-4 py-4 shadow-lg">
-          <nav aria-label="Mobile Navigation" className="grid grid-cols-2 gap-2 mb-4">
-            {content.items.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={handleNavClick}
-                className="px-3 py-2.5 rounded-lg text-sm font-medium text-[#172B3A] hover:bg-[#F5F8FA] hover:text-[#0B2545] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+          <nav aria-label="Mobile Navigation" className="grid grid-cols-2 gap-1.5 mb-4">
+            {[...content.items, ...content.drawerExtraItems].map((item) => {
+              const active = isNavItemActive(item);
+              return (
+                <a
+                  key={item.id}
+                  href={getHref(item)}
+                  aria-current={active ? 'page' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleLinkClick(item);
+                  }}
+                  className={`px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    active
+                      ? 'bg-[#F5F8FA] text-[#0B2545]'
+                      : 'text-[#172B3A] hover:bg-[#F5F8FA] hover:text-[#0B2545]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div
