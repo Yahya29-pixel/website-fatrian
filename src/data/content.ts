@@ -374,7 +374,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
       ],
       logos: SHARED_CREDIBILITY_LOGOS,
-      aboutLinkLabel: 'Lihat timeline karier lengkap & kompetensi teknis',
+      aboutLinkLabel: 'Lihat kompetensi teknis & profil lengkap',
     },
     roadmap: {
       kicker: 'Free Resource · PDF',
@@ -1081,7 +1081,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
       ],
       logos: SHARED_CREDIBILITY_LOGOS,
-      aboutLinkLabel: 'View detailed career timeline & technical competencies',
+      aboutLinkLabel: 'View technical competencies & full profile',
     },
     roadmap: {
       kicker: 'Free Resource · PDF',

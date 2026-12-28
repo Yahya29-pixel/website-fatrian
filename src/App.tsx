@@ -114,6 +114,7 @@ export default function App() {
             {/* 2. Career Credibility */}
             <CareerCredibilitySection
               content={dict.credibility}
+              experience={dict.experience}
               onOpenAbout={() => handleNavigate('about')}
             />
             {/* 3. Free Water Career Roadmap */}
