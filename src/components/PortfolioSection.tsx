@@ -120,7 +120,7 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
                 <button
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="relative w-full aspect-[4/3] overflow-hidden bg-[#0B2545] block text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13A89E]"
+                  className="relative w-full aspect-[16/10] overflow-hidden bg-[#0B2545] block text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13A89E]"
                   aria-label={`${item.title} — open lightbox`}
                 >
                   {!failedImages[item.id] ? (
@@ -130,7 +130,7 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       onError={() => handleImageError(item.id)}
-                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      className={`w-full h-full object-cover ${item.imagePositionClass ?? 'object-center'} transition-transform duration-300 group-hover:scale-[1.03]`}
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center p-6 text-white text-sm font-medium text-center">
@@ -141,6 +141,12 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
                     <Maximize2 className="w-4 h-4" aria-hidden="true" />
                   </span>
                 </button>
+
+                {item.caption && (
+                  <p className="px-6 pt-3 text-xs sm:text-sm font-medium text-[#64748B] border-b border-[#E5EAF0] pb-3 bg-[#F8FAFC]">
+                    {item.caption}
+                  </p>
+                )}
 
                 <div className="p-6">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">

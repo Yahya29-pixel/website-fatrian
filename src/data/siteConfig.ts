@@ -1,3 +1,5 @@
+import heroPortrait from '../assets/images/fatrian_hero_portrait_1798528120560.jpg';
+
 /**
  * Central configuration for external links, contact channels, and replaceable real photo assets.
  * When uploading Fatrian's official headshot or real event/site photos, place them in /public/assets/
@@ -23,8 +25,8 @@ export const SITE_CONFIG = {
     nusawaterCommunityUrl: null as string | null,
   },
   assets: {
-    /** Uploaded official executive portrait of Fatrian Rusydy */
-    portraitUrl: '/assets/aistudio/image_b40ce9f7.png' as string | null,
+    /** Uploaded portrait of Fatrian Rusydy with cleaned neutral studio backdrop */
+    portraitUrl: heroPortrait as string | null,
     /** Uploaded banner visual for Arah Kontribusi untuk Ketahanan Air Indonesia */
     visionIllustrationUrl: '/assets/aistudio/image_b9d04449.png',
     /** Replace with real event photo from Water Indonesia 2025 once uploaded */

@@ -72,6 +72,8 @@ export interface PortfolioItem {
   summary: string;
   imageUrl: string;
   imageAlt: string;
+  imagePositionClass?: string;
+  caption?: string;
   isPlaceholderNote?: string;
   externalUrl?: string;
   externalLabel?: string;
@@ -374,7 +376,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
       ],
       logos: SHARED_CREDIBILITY_LOGOS,
-      aboutLinkLabel: 'Lihat kompetensi teknis & profil lengkap',
+      aboutLinkLabel: 'Lihat riwayat karier, pendidikan & kompetensi teknis',
     },
     roadmap: {
       kicker: 'Free Resource · PDF',
@@ -655,6 +657,47 @@ export const CONTENT: Record<Language, ContentDictionary> = {
             'Fasilitas sistem pengolahan air Reverse Osmosis industri — slot foto kunjungan lapangan',
           isPlaceholderNote:
             'Visual fasilitas RO representatif — foto kunjungan lapangan & proyek akan disuplai kemudian.',
+        },
+        {
+          id: 'careerpreneur-ia-itb',
+          filterKey: 'events',
+          category: 'Mentorship & Komunitas',
+          title: 'Mentorship with Careerpreneur for IA ITB',
+          organizer: 'Careerpreneur108 × IA ITB',
+          locationDate: 'Online Session · Juni 2021',
+          summary:
+            'Sesi berbagi dan mentoring karier bersama Careerpreneur108 untuk alumni IA ITB mengenai perjalanan profesional di bidang teknologi pengolahan air, manajemen proyek, serta sales & business development di kawasan ASEAN.',
+          imageUrl: '/assets/aistudio/Mentorship_with_Careerpreneur_for_IA_ITB_05e2003e.jfif',
+          imageAlt: 'Mentorship with Careerpreneur for IA ITB — Fatrian Rusydy (TK 04)',
+          caption: 'mentorship with careerpreneur for IA ITB',
+        },
+        {
+          id: 'asosiasi-chief-engineer',
+          filterKey: 'events',
+          category: 'Pembicara & Forum Industri',
+          title: 'Pembicara di Asosiasi of Chief Engineer',
+          organizer: 'Asosiasi of Chief Engineer',
+          locationDate: 'Forum & Sesi Berbagi Industri',
+          summary:
+            'Berbagi wawasan dan pengalaman praktis sebagai pembicara pada kegiatan Asosiasi of Chief Engineer.',
+          imageUrl: '/assets/aistudio/Pembicara_di_Asosiasi_of_Chief_Engineer_9bad72c7.jpg',
+          imageAlt: 'Fatrian Rusydy menerima sertifikat pembicara di Asosiasi of Chief Engineer',
+          imagePositionClass: 'object-[50%_15%]',
+          caption: 'Pembicara di Asosiasi of Chief Engineer',
+        },
+        {
+          id: 'ipa-pdam-bekasi',
+          filterKey: 'industrial',
+          category: 'Kunjungan Lapangan & Infrastruktur Air',
+          title: 'Fasilitas IPA - PDAM di Kab Bekasi',
+          organizer: 'PDAM Kabupaten Bekasi',
+          locationDate: 'Kabupaten Bekasi · Instalasi Pengolahan Air',
+          summary:
+            'Dokumentasi kunjungan lapangan pada fasilitas Instalasi Pengolahan Air (IPA) PDAM di Kabupaten Bekasi.',
+          imageUrl: '/assets/aistudio/Fasilitas_IPA_-_PDAM_di_Kab_Bekasi_93fe627d.jfif',
+          imageAlt: 'Fatrian Rusydy bersama rekan di fasilitas IPA PDAM Kabupaten Bekasi',
+          imagePositionClass: 'object-[50%_38%]',
+          caption: 'Fasilitas IPA - PDAM di Kab Bekasi',
         },
       ],
       lightboxClose: 'Tutup pratinjau',
@@ -1081,7 +1124,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
       ],
       logos: SHARED_CREDIBILITY_LOGOS,
-      aboutLinkLabel: 'View technical competencies & full profile',
+      aboutLinkLabel: 'View career timeline, education & technical competencies',
     },
     roadmap: {
       kicker: 'Free Resource · PDF',
@@ -1362,6 +1405,47 @@ export const CONTENT: Record<Language, ContentDictionary> = {
             'Industrial Reverse Osmosis water treatment facility — representative field visit visual slot',
           isPlaceholderNote:
             'Representative industrial RO visual — approved field & site visit photos to be supplied.',
+        },
+        {
+          id: 'careerpreneur-ia-itb',
+          filterKey: 'events',
+          category: 'Mentorship & Community',
+          title: 'Mentorship with Careerpreneur for IA ITB',
+          organizer: 'Careerpreneur108 × IA ITB',
+          locationDate: 'Online Session · June 2021',
+          summary:
+            'Career mentoring and knowledge-sharing session with Careerpreneur108 for IA ITB alumni covering water treatment technology, project management, and sales & business development across ASEAN.',
+          imageUrl: '/assets/aistudio/Mentorship_with_Careerpreneur_for_IA_ITB_05e2003e.jfif',
+          imageAlt: 'Mentorship with Careerpreneur for IA ITB — Fatrian Rusydy (TK 04)',
+          caption: 'mentorship with careerpreneur for IA ITB',
+        },
+        {
+          id: 'asosiasi-chief-engineer',
+          filterKey: 'events',
+          category: 'Speaker & Industry Forum',
+          title: 'Pembicara di Asosiasi of Chief Engineer',
+          organizer: 'Asosiasi of Chief Engineer',
+          locationDate: 'Industry Speaking Engagement',
+          summary:
+            'Sharing practical insights and industry experience as a guest speaker for Asosiasi of Chief Engineer.',
+          imageUrl: '/assets/aistudio/Pembicara_di_Asosiasi_of_Chief_Engineer_9bad72c7.jpg',
+          imageAlt: 'Fatrian Rusydy receiving speaker certificate at Asosiasi of Chief Engineer',
+          imagePositionClass: 'object-[50%_15%]',
+          caption: 'Pembicara di Asosiasi of Chief Engineer',
+        },
+        {
+          id: 'ipa-pdam-bekasi',
+          filterKey: 'industrial',
+          category: 'Field Visit & Water Infrastructure',
+          title: 'Fasilitas IPA - PDAM di Kab Bekasi',
+          organizer: 'PDAM Kabupaten Bekasi',
+          locationDate: 'Bekasi Regency · Water Treatment Plant',
+          summary:
+            'On-site field documentation at the PDAM water treatment plant (IPA) facility in Bekasi Regency.',
+          imageUrl: '/assets/aistudio/Fasilitas_IPA_-_PDAM_di_Kab_Bekasi_93fe627d.jfif',
+          imageAlt: 'Fatrian Rusydy with colleagues at the PDAM IPA facility in Bekasi Regency',
+          imagePositionClass: 'object-[50%_38%]',
+          caption: 'Fasilitas IPA - PDAM di Kab Bekasi',
         },
       ],
       lightboxClose: 'Close preview',

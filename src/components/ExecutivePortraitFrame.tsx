@@ -16,13 +16,13 @@ export function ExecutivePortraitFrame({
 
   if (portraitSrc && !imageError) {
     return (
-      <div className="relative w-full h-full min-h-[380px] lg:min-h-[480px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#C4CCD7] to-[#AEB7C5] border border-[#E5EAF0]">
+      <div className="relative w-full h-full min-h-[380px] lg:min-h-[480px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#ECEFF3] to-[#DDE2E8] border border-[#E5EAF0]">
         <img
           src={portraitSrc}
-          alt="Fatrian Rusydy — Solution Architect for Indonesia's Industrial Water"
+          alt="Fatrian Rusydy — The Water Career Guy & Industrial Water Business Leader"
           referrerPolicy="no-referrer"
           onError={() => setImageError(true)}
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-[50%_28%]"
         />
         <div
           className="absolute inset-x-0 bottom-0 p-6 pt-16 bg-gradient-to-t from-[#0B2545]/92 via-[#0B2545]/55 to-transparent"
