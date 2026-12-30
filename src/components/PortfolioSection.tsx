@@ -82,7 +82,7 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
                   setFilter(tab.key);
                   setLightboxIndex(null);
                 }}
-                className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 sm:px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                   filter === tab.key
                     ? 'bg-[#0B2545] text-white'
                     : 'text-[#64748B] hover:text-[#0B2545]'
@@ -95,7 +95,7 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
         </div>
 
         {/* Highlight Banner */}
-        <div className="mt-10 rounded-2xl bg-[#0B2545] text-white p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="mt-10 rounded-2xl bg-[#0B2545] text-white p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-4 flex items-baseline gap-4">
             <span className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl font-extrabold text-[#5EEAD4] tabular-nums">
               {content.highlightNumber}
@@ -143,12 +143,12 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
                 </button>
 
                 {item.caption && (
-                  <p className="px-6 pt-3 text-xs sm:text-sm font-medium text-[#64748B] border-b border-[#E5EAF0] pb-3 bg-[#F8FAFC]">
+                  <p className="px-4 sm:px-6 pt-3 text-xs sm:text-sm font-medium text-[#64748B] border-b border-[#E5EAF0] pb-3 bg-[#F8FAFC]">
                     {item.caption}
                   </p>
                 )}
 
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
                     <span className="font-semibold text-[#0B7A72]">
                       {item.category}
@@ -176,7 +176,7 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
               </div>
 
               {item.externalUrl && item.externalLabel && (
-                <div className="px-6 pb-6 pt-2">
+                <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-2">
                   <a
                     href={item.externalUrl}
                     target="_blank"
@@ -203,7 +203,7 @@ export function PortfolioSection({ content }: PortfolioSectionProps) {
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5EAF0]">

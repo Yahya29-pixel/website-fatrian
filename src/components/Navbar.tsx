@@ -87,7 +87,7 @@ export function Navbar({
           : 'bg-white border-[#E5EAF0]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-6">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#/"
@@ -96,10 +96,10 @@ export function Navbar({
             setMobileOpen(false);
             onNavigate('home', 'home');
           }}
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#13A89E] rounded-md"
+          className="flex items-center gap-2 sm:gap-3 whitespace-nowrap shrink-0 min-w-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#13A89E] rounded-md"
         >
           <MonogramFR variant="navy" size="sm" />
-          <span className="font-[family-name:var(--font-display)] text-sm sm:text-base font-bold tracking-tight text-[#0B2545]">
+          <span className="font-[family-name:var(--font-display)] text-[13px] sm:text-base font-bold tracking-tight text-[#0B2545]">
             FATRIAN RUSYDY
           </span>
         </a>
@@ -133,7 +133,7 @@ export function Navbar({
         </nav>
 
         {/* Zone 3: Flag-only Language Switcher & Primary Action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <div
             role="group"
             aria-label={lang === 'id' ? 'Pilihan bahasa' : 'Language selector'}
@@ -149,16 +149,16 @@ export function Navbar({
                   aria-pressed={isActive}
                   aria-label={option.ariaLabel}
                   title={option.label}
-                  className={`inline-flex items-center justify-center min-w-[34px] min-h-[30px] px-2 py-1 rounded-md transition-colors duration-150 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13A89E] ${
+                  className={`inline-flex items-center justify-center min-w-[30px] sm:min-w-[34px] min-h-[30px] px-1.5 sm:px-2 py-1 rounded-md transition-colors duration-150 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13A89E] ${
                     isActive
                       ? 'bg-[#0B2545] shadow-xs'
                       : 'opacity-70 hover:opacity-100 hover:bg-white/70'
                   }`}
                 >
                   {option.code === 'id' ? (
-                    <FlagIndonesia className="w-5 h-[14px]" />
+                    <FlagIndonesia className="w-[18px] h-[12px] sm:w-5 sm:h-[14px]" />
                   ) : (
-                    <FlagUK className="w-5 h-[14px]" />
+                    <FlagUK className="w-[18px] h-[12px] sm:w-5 sm:h-[14px]" />
                   )}
                 </button>
               );

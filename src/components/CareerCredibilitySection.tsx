@@ -34,10 +34,10 @@ export function CareerCredibilitySection({
               e.preventDefault();
               onOpenAbout();
             }}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B2545] hover:text-[#0B7A72] transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B2545] hover:text-[#0B7A72] transition-colors leading-snug sm:whitespace-nowrap sm:shrink-0 self-start lg:self-auto"
           >
             <span>{content.aboutLinkLabel}</span>
-            <ArrowRight className="w-4 h-4 text-[#13A89E]" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4 text-[#13A89E] shrink-0" aria-hidden="true" />
           </a>
         </div>
 

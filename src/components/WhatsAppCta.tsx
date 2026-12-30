@@ -19,14 +19,14 @@ export function WhatsAppCta({
   showIcon = true,
 }: WhatsAppCtaProps) {
   const baseStyles =
-    'inline-flex items-center justify-center gap-2 font-semibold rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13A89E]';
+    'inline-flex items-center justify-center gap-2 font-semibold rounded-lg transition-all duration-200 text-center max-w-full sm:whitespace-nowrap sm:shrink-0 leading-snug focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13A89E]';
 
   const sizeStyles =
     size === 'sm'
       ? 'px-4 py-2 text-xs'
       : size === 'lg'
-        ? 'px-6 py-3.5 text-sm sm:text-base'
-        : 'px-5 py-2.5 text-sm';
+        ? 'px-5 sm:px-6 py-3.5 text-sm sm:text-base min-h-[44px]'
+        : 'px-4 sm:px-5 py-2.5 text-sm min-h-[42px]';
 
   const variantStyles = {
     primary:

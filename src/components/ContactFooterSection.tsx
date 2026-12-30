@@ -64,7 +64,7 @@ export function ContactFooterSection({
                         key={topic.id}
                         type="button"
                         onClick={() => setSelectedTopicId(topic.id)}
-                        className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors duration-150 cursor-pointer whitespace-nowrap ${
+                        className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors duration-150 cursor-pointer text-left leading-snug max-w-full sm:whitespace-nowrap ${
                           isActive
                             ? 'bg-[#13A89E] border-[#13A89E] text-white'
                             : 'bg-white/5 border-white/15 text-white/85 hover:border-white/40 hover:bg-white/10'
@@ -91,22 +91,22 @@ export function ContactFooterSection({
             </div>
 
             {/* Direct Channels & Social Links */}
-            <div className="lg:col-span-5 bg-white/5 border border-white/15 rounded-2xl p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-5 bg-white/5 border border-white/15 rounded-2xl p-5 sm:p-8 space-y-6 min-w-0">
               <div>
                 <p className="text-xs font-semibold text-[#5EEAD4]">
                   {contact.directChannelsLabel}
                 </p>
-                <div className="mt-4 flex items-center gap-3.5">
+                <div className="mt-4 flex items-center gap-3.5 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-[#13A89E]/20 text-[#5EEAD4] flex items-center justify-center shrink-0">
                     <MessageCircle className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs text-white/70">{contact.whatsappTitle}</p>
                     <a
                       href={`https://wa.me/${SITE_CONFIG.contact.whatsappNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-[family-name:var(--font-mono)] text-base sm:text-lg font-medium text-white hover:text-[#5EEAD4] transition-colors"
+                      className="font-[family-name:var(--font-mono)] text-base sm:text-lg font-medium text-white hover:text-[#5EEAD4] transition-colors break-all sm:break-normal"
                     >
                       {SITE_CONFIG.contact.whatsappDisplay}
                     </a>
@@ -124,14 +124,14 @@ export function ContactFooterSection({
                       href={SITE_CONFIG.contact.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#13A89E] transition-colors group"
+                      className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#13A89E] transition-colors group min-w-0"
                     >
-                      <span className="flex items-center gap-3 text-sm font-medium">
-                        <Linkedin className="w-4 h-4 text-[#5EEAD4]" aria-hidden="true" />
-                        <span>LinkedIn · fatrian-rubiansyah-rusydy</span>
+                      <span className="flex items-center gap-3 text-sm font-medium min-w-0">
+                        <Linkedin className="w-4 h-4 text-[#5EEAD4] shrink-0" aria-hidden="true" />
+                        <span className="truncate">LinkedIn · fatrian-rubiansyah-rusydy</span>
                       </span>
                       <ArrowUpRight
-                        className="w-4 h-4 text-white/60 group-hover:text-[#5EEAD4]"
+                        className="w-4 h-4 text-white/60 group-hover:text-[#5EEAD4] shrink-0"
                         aria-hidden="true"
                       />
                     </a>
@@ -141,14 +141,14 @@ export function ContactFooterSection({
                       href={SITE_CONFIG.contact.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#13A89E] transition-colors group"
+                      className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#13A89E] transition-colors group min-w-0"
                     >
-                      <span className="flex items-center gap-3 text-sm font-medium">
-                        <Instagram className="w-4 h-4 text-[#5EEAD4]" aria-hidden="true" />
-                        <span>Instagram · @fatrian.rusydy</span>
+                      <span className="flex items-center gap-3 text-sm font-medium min-w-0">
+                        <Instagram className="w-4 h-4 text-[#5EEAD4] shrink-0" aria-hidden="true" />
+                        <span className="truncate">Instagram · @fatrian.rusydy</span>
                       </span>
                       <ArrowUpRight
-                        className="w-4 h-4 text-white/60 group-hover:text-[#5EEAD4]"
+                        className="w-4 h-4 text-white/60 group-hover:text-[#5EEAD4] shrink-0"
                         aria-hidden="true"
                       />
                     </a>
@@ -158,14 +158,14 @@ export function ContactFooterSection({
                       href={SITE_CONFIG.contact.facebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#13A89E] transition-colors group"
+                      className="flex items-center justify-between gap-2 p-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#13A89E] transition-colors group min-w-0"
                     >
-                      <span className="flex items-center gap-3 text-sm font-medium">
-                        <Facebook className="w-4 h-4 text-[#5EEAD4]" aria-hidden="true" />
-                        <span>Facebook · fatrian.rusydy</span>
+                      <span className="flex items-center gap-3 text-sm font-medium min-w-0">
+                        <Facebook className="w-4 h-4 text-[#5EEAD4] shrink-0" aria-hidden="true" />
+                        <span className="truncate">Facebook · fatrian.rusydy</span>
                       </span>
                       <ArrowUpRight
-                        className="w-4 h-4 text-white/60 group-hover:text-[#5EEAD4]"
+                        className="w-4 h-4 text-white/60 group-hover:text-[#5EEAD4] shrink-0"
                         aria-hidden="true"
                       />
                     </a>

@@ -21,6 +21,12 @@
     scroll-padding-top: 5rem;
     color: #172B3A;
     background-color: #FFFFFF;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    width: 100%;
   }
 
   h1, h2, h3, h4 {

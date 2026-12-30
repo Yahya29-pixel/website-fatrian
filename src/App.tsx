@@ -96,7 +96,7 @@ export default function App() {
   }, [currentPage]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#172B3A]">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-white text-[#172B3A]">
       <Navbar
         lang={lang}
         onToggleLang={setLang}

@@ -16,7 +16,7 @@ export function NusawaterSection({ content }: NusawaterSectionProps) {
       className="bg-[#F5F8FA] border-b border-[#E5EAF0] py-16 sm:py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white border border-[#E5EAF0] rounded-2xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="bg-white border border-[#E5EAF0] rounded-2xl p-5 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7">
             <p className="text-xs sm:text-sm font-semibold text-[#0B7A72]">
               {content.kicker}
@@ -37,7 +37,7 @@ export function NusawaterSection({ content }: NusawaterSectionProps) {
                   href={communityUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#0B2545] text-white font-semibold text-sm sm:text-base hover:bg-[#13A89E] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-lg bg-[#0B2545] text-white font-semibold text-sm sm:text-base hover:bg-[#13A89E] transition-colors text-center leading-snug sm:whitespace-nowrap min-h-[44px]"
                 >
                   <Users className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{content.ctaLabel}</span>
@@ -54,7 +54,7 @@ export function NusawaterSection({ content }: NusawaterSectionProps) {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8">
+          <div className="lg:col-span-5 bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-5 sm:p-8">
             <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#0B2545] pb-4 border-b border-[#E5EAF0]">
               {content.pillarsTitle}
             </h3>

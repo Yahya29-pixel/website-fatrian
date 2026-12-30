@@ -11,7 +11,7 @@ export function HeroSection({ content }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="bg-white border-b border-[#E5EAF0] pt-10 pb-14 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20"
+      className="bg-white border-b border-[#E5EAF0] pt-8 pb-12 sm:pt-14 sm:pb-18 lg:pt-16 lg:pb-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
@@ -29,11 +29,11 @@ export function HeroSection({ content }: HeroSectionProps) {
               <span className="text-[#64748B]">{content.name}</span>
             </p>
 
-            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.35rem,4.6vw,3.75rem)] font-extrabold tracking-tight text-[#0B2545] leading-[1.06]">
+            <h1 className="font-[family-name:var(--font-display)] text-[clamp(2rem,8vw,3.75rem)] font-extrabold tracking-tight text-[#0B2545] leading-[1.08]">
               {content.persona}
             </h1>
 
-            <p className="mt-4 text-xl sm:text-2xl font-bold text-[#172B3A] leading-snug">
+            <p className="mt-3 sm:mt-4 text-lg sm:text-2xl font-bold text-[#172B3A] leading-snug">
               {content.tagline}
             </p>
 
@@ -56,20 +56,20 @@ export function HeroSection({ content }: HeroSectionProps) {
             </div>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <a
                 href="#roadmap"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#13A89E] rounded-lg hover:bg-[#0B7A72] transition-colors duration-200 whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#13A89E] rounded-lg hover:bg-[#0B7A72] transition-colors duration-200 text-center min-h-[44px] sm:whitespace-nowrap sm:shrink-0"
               >
                 <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>{content.primaryCta}</span>
               </a>
               <a
                 href="#learn"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-[#0B2545] bg-[#F5F8FA] border border-[#E5EAF0] rounded-lg hover:border-[#0B2545]/40 hover:bg-[#EDF3F7] transition-colors duration-200 whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm sm:text-base font-semibold text-[#0B2545] bg-[#F5F8FA] border border-[#E5EAF0] rounded-lg hover:border-[#0B2545]/40 hover:bg-[#EDF3F7] transition-colors duration-200 text-center min-h-[44px] sm:whitespace-nowrap sm:shrink-0"
               >
                 <span>{content.secondaryCta}</span>
-                <ArrowDownRight className="w-4 h-4 text-[#0B7A72]" aria-hidden="true" />
+                <ArrowDownRight className="w-4 h-4 text-[#0B7A72] shrink-0" aria-hidden="true" />
               </a>
             </div>
           </motion.div>

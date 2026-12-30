@@ -79,7 +79,7 @@ export function RoadmapLeadSection({ lang, content }: RoadmapLeadSectionProps) {
 
           {/* Right: Validated Lead Capture Form */}
           <div className="lg:col-span-6">
-            <div className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 lg:p-9">
+            <div className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-5 sm:p-8 lg:p-9">
               {!submitted ? (
                 <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div>
@@ -165,7 +165,7 @@ export function RoadmapLeadSection({ lang, content }: RoadmapLeadSectionProps) {
 
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#0B2545] rounded-lg hover:bg-[#13A89E] transition-colors duration-200 whitespace-nowrap cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3.5 text-sm sm:text-base font-semibold text-white bg-[#0B2545] rounded-lg hover:bg-[#13A89E] transition-colors duration-200 text-center leading-snug sm:whitespace-nowrap min-h-[44px] cursor-pointer"
                   >
                     <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{content.submitLabel}</span>
@@ -192,11 +192,11 @@ export function RoadmapLeadSection({ lang, content }: RoadmapLeadSectionProps) {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
                     <button
                       type="button"
                       onClick={() => triggerRoadmapPdfDownload(lang, name)}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0B2545] rounded-lg hover:bg-[#13A89E] transition-colors whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0B2545] rounded-lg hover:bg-[#13A89E] transition-colors text-center leading-snug sm:whitespace-nowrap min-h-[42px] cursor-pointer"
                     >
                       <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
                       <span>{content.downloadAgainLabel}</span>

@@ -8,7 +8,7 @@ interface LearnWithMeSectionProps {
 
 function CareerProductCard({ product }: { product: ProductItem }) {
   return (
-    <article className="bg-white border border-[#E5EAF0] hover:border-[#13A89E] rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200">
+    <article className="bg-white border border-[#E5EAF0] hover:border-[#13A89E] rounded-2xl p-5 sm:p-8 flex flex-col justify-between transition-colors duration-200">
       <div>
         <p className="text-xs font-semibold text-[#0B7A72]">
           {product.levelLabel}
@@ -108,7 +108,7 @@ export function LearnWithMeSection({ content }: LearnWithMeSectionProps) {
           <h3 className="font-[family-name:var(--font-display)] text-sm font-bold text-[#0B2545] pb-3 border-b border-[#E5EAF0]">
             {content.tierHeadings.premium}
           </h3>
-          <article className="mt-6 bg-[#0B2545] text-white rounded-2xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <article className="mt-6 bg-[#0B2545] text-white rounded-2xl p-5 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold text-[#5EEAD4]">
                 {premiumItem.levelLabel}
@@ -148,7 +148,7 @@ export function LearnWithMeSection({ content }: LearnWithMeSectionProps) {
             </div>
 
             {premiumItem.highlights && (
-              <div className="lg:col-span-5 bg-white/5 border border-white/15 rounded-2xl p-6 sm:p-7">
+              <div className="lg:col-span-5 bg-white/5 border border-white/15 rounded-2xl p-5 sm:p-7">
                 <ul className="space-y-4">
                   {premiumItem.highlights.map((highlight) => (
                     <li

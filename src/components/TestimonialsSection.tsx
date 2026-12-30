@@ -15,7 +15,7 @@ export function TestimonialsSection({ content }: TestimonialsSectionProps) {
   const renderCard = (item: (typeof content.items)[number]) => (
     <article
       key={item.id}
-      className="bg-white border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+      className="bg-white border border-[#E5EAF0] rounded-2xl p-5 sm:p-8 flex flex-col justify-between"
     >
       <div>
         <div className="flex items-center justify-between gap-3">
@@ -52,10 +52,10 @@ export function TestimonialsSection({ content }: TestimonialsSectionProps) {
           />
         )}
         <div className="min-w-0">
-          <p className="font-[family-name:var(--font-display)] text-base font-bold text-[#0B2545]">
+          <p className="font-[family-name:var(--font-display)] text-base font-bold text-[#0B2545] break-words">
             {item.author}
           </p>
-          <p className="mt-0.5 text-xs sm:text-sm font-medium text-[#172B3A] leading-relaxed">
+          <p className="mt-0.5 text-xs sm:text-sm font-medium text-[#172B3A] leading-relaxed break-words">
             {item.role}
             {item.organization && (
               <>

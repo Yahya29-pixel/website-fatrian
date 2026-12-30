@@ -26,7 +26,7 @@ export function FeaturedInsightsSection({ content }: FeaturedInsightsSectionProp
         </div>
 
         {/* #100HariNulis Feature Banner */}
-        <div className="mt-10 rounded-2xl bg-[#0B2545] text-white p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="mt-10 rounded-2xl bg-[#0B2545] text-white p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#5EEAD4]">
               <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -43,7 +43,7 @@ export function FeaturedInsightsSection({ content }: FeaturedInsightsSectionProp
             href={SITE_CONFIG.contact.linkedinArticlesUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#13A89E] text-white font-semibold text-sm hover:bg-[#16BFB4] transition-colors whitespace-nowrap shrink-0 self-start lg:self-auto"
+            className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-lg bg-[#13A89E] text-white font-semibold text-sm hover:bg-[#16BFB4] transition-colors text-center leading-snug sm:whitespace-nowrap sm:shrink-0 sm:self-start lg:self-auto min-h-[44px]"
           >
             <span>{content.campaignCta}</span>
             <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -55,7 +55,7 @@ export function FeaturedInsightsSection({ content }: FeaturedInsightsSectionProp
           {content.tracks.map((track) => (
             <article
               key={track.id}
-              className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+              className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-5 sm:p-7 flex flex-col justify-between"
             >
               <div>
                 <p className="text-xs font-semibold text-[#0B7A72]">{track.tag}</p>

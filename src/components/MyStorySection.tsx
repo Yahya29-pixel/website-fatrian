@@ -39,15 +39,15 @@ export function MyStorySection({ content, onOpenAbout }: MyStorySectionProps) {
                   e.preventDefault();
                   onOpenAbout();
                 }}
-                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#0B2545] bg-[#F5F8FA] border border-[#E5EAF0] rounded-lg hover:border-[#13A89E] hover:bg-[#EDF3F7] transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center sm:justify-start gap-2 w-full sm:w-auto px-5 py-3 text-sm font-semibold text-[#0B2545] bg-[#F5F8FA] border border-[#E5EAF0] rounded-lg hover:border-[#13A89E] hover:bg-[#EDF3F7] transition-colors text-center sm:text-left leading-snug sm:whitespace-nowrap min-h-[44px]"
               >
                 <span>{content.aboutCtaLabel}</span>
-                <ArrowRight className="w-4 h-4 text-[#0B7A72]" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4 text-[#0B7A72] shrink-0" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-[#0B2545] text-white rounded-2xl p-6 sm:p-8 lg:p-10">
+          <div className="lg:col-span-5 bg-[#0B2545] text-white rounded-2xl p-5 sm:p-8 lg:p-10">
             <p className="text-xs font-semibold text-[#5EEAD4]">
               {content.missionLabel}
             </p>

@@ -39,7 +39,7 @@ export function AboutPage({
               <p className="text-xs sm:text-sm font-semibold text-[#0B7A72]">
                 {aboutPage.kicker}
               </p>
-              <h1 className="mt-2 font-[family-name:var(--font-display)] text-[clamp(2rem,3.8vw,3rem)] font-extrabold tracking-tight text-[#0B2545] leading-tight">
+              <h1 className="mt-2 font-[family-name:var(--font-display)] text-[clamp(1.85rem,7vw,3rem)] font-extrabold tracking-tight text-[#0B2545] leading-tight">
                 {aboutPage.heading}
               </h1>
               <p className="mt-4 text-lg sm:text-xl font-medium text-[#172B3A] leading-relaxed max-w-2xl">
@@ -54,7 +54,7 @@ export function AboutPage({
             </div>
 
             <aside className="lg:col-span-5">
-              <div className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8">
+              <div className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-5 sm:p-8">
                 <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#0B2545] pb-4 border-b border-[#E5EAF0]">
                   {aboutPage.profileCardTitle}
                 </h2>
@@ -97,7 +97,7 @@ export function AboutPage({
       <section className="bg-[#F5F8FA] border-b border-[#E5EAF0] py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            <div className="lg:col-span-5 bg-[#0B2545] text-white rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+            <div className="lg:col-span-5 bg-[#0B2545] text-white rounded-2xl p-5 sm:p-8 lg:p-10 flex flex-col justify-center">
               <p className="text-xs font-semibold text-[#5EEAD4]">
                 {aboutPage.visionLabel}
               </p>
@@ -112,7 +112,7 @@ export function AboutPage({
               </p>
             </div>
 
-            <div className="lg:col-span-7 bg-white border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 flex flex-col justify-center">
+            <div className="lg:col-span-7 bg-white border border-[#E5EAF0] rounded-2xl p-5 sm:p-8 flex flex-col justify-center">
               <ol className="space-y-5">
                 {aboutPage.missions.map((mission) => (
                   <li
@@ -132,7 +132,7 @@ export function AboutPage({
           </div>
 
           {/* Closing CTA */}
-          <div className="mt-10 bg-white border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="mt-10 bg-white border border-[#E5EAF0] rounded-2xl p-5 sm:p-8 lg:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="max-w-2xl">
               <h2 className="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-bold text-[#0B2545]">
                 {aboutPage.ctaHeading}
@@ -141,11 +141,11 @@ export function AboutPage({
                 {aboutPage.ctaDescription}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto lg:shrink-0">
               <button
                 type="button"
                 onClick={() => onBackHome('learn')}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0B2545] rounded-lg hover:bg-[#13A89E] transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0B2545] rounded-lg hover:bg-[#13A89E] transition-colors text-center leading-snug sm:whitespace-nowrap min-h-[42px] cursor-pointer"
               >
                 <span>{aboutPage.ctaPrimary}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />

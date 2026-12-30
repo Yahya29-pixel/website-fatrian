@@ -16,7 +16,7 @@ export function ExecutivePortraitFrame({
 
   if (portraitSrc && !imageError) {
     return (
-      <div className="relative w-full h-full min-h-[380px] lg:min-h-[480px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#ECEFF3] to-[#DDE2E8] border border-[#E5EAF0]">
+      <div className="relative w-full aspect-[4/5] sm:aspect-auto sm:h-full sm:min-h-[380px] lg:min-h-[480px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#ECEFF3] to-[#DDE2E8] border border-[#E5EAF0]">
         <img
           src={portraitSrc}
           alt="Fatrian Rusydy — The Water Career Guy & Industrial Water Business Leader"

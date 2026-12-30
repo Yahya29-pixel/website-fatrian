@@ -25,7 +25,7 @@ export function ExperienceSection({ content }: ExperienceSectionProps) {
 
         <div className="mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Career Vertical Timeline */}
-          <div className="lg:col-span-7 bg-white border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 lg:p-10">
+          <div className="lg:col-span-7 bg-white border border-[#E5EAF0] rounded-2xl p-5 sm:p-8 lg:p-10">
             <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[#0B2545] pb-5 border-b border-[#E5EAF0]">
               {content.timelineTitle}
             </h3>
@@ -84,7 +84,7 @@ export function ExperienceSection({ content }: ExperienceSectionProps) {
             {content.credentials.map((cred) => (
               <div
                 key={`${cred.institution}-${cred.title}`}
-                className="bg-white border border-[#E5EAF0] rounded-2xl p-6 flex items-start gap-4"
+                className="bg-white border border-[#E5EAF0] rounded-2xl p-5 sm:p-6 flex items-start gap-3.5 sm:gap-4"
               >
                 {cred.logoKey ? (
                   <InstitutionLogo
@@ -106,7 +106,7 @@ export function ExperienceSection({ content }: ExperienceSectionProps) {
                     )}
                   </div>
                 )}
-                <div>
+                <div className="min-w-0 flex-1 break-words">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B]">
                     <span className="font-medium text-[#0B7A72]">{cred.category}</span>
                     {cred.period && (

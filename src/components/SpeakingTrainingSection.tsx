@@ -34,7 +34,7 @@ export function SpeakingTrainingSection({ content }: SpeakingTrainingSectionProp
           {content.items.map((item) => (
             <article
               key={item.id}
-              className="bg-[#F5F8FA] border border-[#E5EAF0] hover:border-[#13A89E] rounded-2xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between transition-colors duration-200"
+              className="bg-[#F5F8FA] border border-[#E5EAF0] hover:border-[#13A89E] rounded-2xl p-5 sm:p-8 lg:p-10 flex flex-col justify-between transition-colors duration-200"
             >
               <div>
                 <p className="text-xs font-semibold text-[#0B7A72]">

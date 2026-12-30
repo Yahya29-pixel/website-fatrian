@@ -26,7 +26,7 @@ export function ExpertiseSection({ content }: ExpertiseSectionProps) {
 
         <div className="mt-10 lg:mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Technical Expertise */}
-          <div className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 flex flex-col">
+          <div className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-5 sm:p-8 flex flex-col">
             <div className="flex items-start gap-4 pb-6 border-b border-[#E5EAF0]">
               <div className="w-11 h-11 rounded-xl bg-[#0B2545] text-[#5EEAD4] flex items-center justify-center shrink-0">
                 <Droplets className="w-5 h-5" aria-hidden="true" />
@@ -58,7 +58,7 @@ export function ExpertiseSection({ content }: ExpertiseSectionProps) {
           </div>
 
           {/* Business & Strategic Expertise */}
-          <div className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-6 sm:p-8 flex flex-col">
+          <div className="bg-[#F5F8FA] border border-[#E5EAF0] rounded-2xl p-5 sm:p-8 flex flex-col">
             <div className="flex items-start gap-4 pb-6 border-b border-[#E5EAF0]">
               <div className="w-11 h-11 rounded-xl bg-[#13A89E] text-white flex items-center justify-center shrink-0">
                 <Compass className="w-5 h-5" aria-hidden="true" />

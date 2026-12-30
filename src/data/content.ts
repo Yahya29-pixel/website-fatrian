@@ -758,10 +758,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           avatarUrl: '/assets/aistudio/image_34728631.png',
           featured: true,
           paragraphs: [
-            'Working with Fatrian Rusydy on the Aksa Academy x The Srikandi Active webinar project has been such a rewarding experience. From the very start, it was clear that he’s not just an expert in commercial and engineering, but also someone who genuinely cares about sharing knowledge and empowering others.',
-            'As the Commercial Head of Water at NIRA, Fatrian brings a unique perspective, having worked across multiple industries before fully stepping into the water sector. His ability to bridge engineering, business, and leadership makes him a strong advocate for sustainable solutions and career growth.',
             'Beyond his technical expertise, Fatrian is a natural mentor. In his session on Becoming a Magnetic Talent, he didn’t just talk about career growth; he made it practical, relatable, and actionable. Working with him on this project, I saw firsthand how committed he is to helping others grow, not just in their careers but also in their confidence and mindset.',
-            'If you’re looking for someone who understands water security, leadership, and career transformation, Fatrian is someone worth knowing. His dedication to his field and his generosity in sharing knowledge make him a standout leader and collaborator.',
           ],
         },
         {
@@ -773,11 +770,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           avatarUrl: '/assets/aistudio/image_14948eef.png',
           featured: true,
           paragraphs: [
-            'Pak Fatrian’s kinesthetic learning style and quick adaptability helped him build confidence in elevating his personal brand. His thirst for growth—while staying grounded—allowed him to expand with clarity and purpose.',
-            'Let’s not keep our lights hidden within.',
-            'Beyond our collaboration, I feel honoured to witness his journey, especially his dedication to creating impact through the water industry.',
             "If you're seeking a speaker on leadership, change management, or someone deeply rooted in the water industry, I couldn’t recommend Pak Fatrian more.",
-            'He’s building more than a presence—he’s creating meaningful influence.',
           ],
         },
         {
@@ -1506,10 +1499,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           avatarUrl: '/assets/aistudio/image_34728631.png',
           featured: true,
           paragraphs: [
-            'Working with Fatrian Rusydy on the Aksa Academy x The Srikandi Active webinar project has been such a rewarding experience. From the very start, it was clear that he’s not just an expert in commercial and engineering, but also someone who genuinely cares about sharing knowledge and empowering others.',
-            'As the Commercial Head of Water at NIRA, Fatrian brings a unique perspective, having worked across multiple industries before fully stepping into the water sector. His ability to bridge engineering, business, and leadership makes him a strong advocate for sustainable solutions and career growth.',
             'Beyond his technical expertise, Fatrian is a natural mentor. In his session on Becoming a Magnetic Talent, he didn’t just talk about career growth; he made it practical, relatable, and actionable. Working with him on this project, I saw firsthand how committed he is to helping others grow, not just in their careers but also in their confidence and mindset.',
-            'If you’re looking for someone who understands water security, leadership, and career transformation, Fatrian is someone worth knowing. His dedication to his field and his generosity in sharing knowledge make him a standout leader and collaborator.',
           ],
         },
         {
@@ -1521,11 +1511,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           avatarUrl: '/assets/aistudio/image_14948eef.png',
           featured: true,
           paragraphs: [
-            'Pak Fatrian’s kinesthetic learning style and quick adaptability helped him build confidence in elevating his personal brand. His thirst for growth—while staying grounded—allowed him to expand with clarity and purpose.',
-            'Let’s not keep our lights hidden within.',
-            'Beyond our collaboration, I feel honoured to witness his journey, especially his dedication to creating impact through the water industry.',
             "If you're seeking a speaker on leadership, change management, or someone deeply rooted in the water industry, I couldn’t recommend Pak Fatrian more.",
-            'He’s building more than a presence—he’s creating meaningful influence.',
           ],
         },
         {
