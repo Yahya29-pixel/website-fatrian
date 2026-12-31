@@ -675,15 +675,17 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           id: 'asosiasi-chief-engineer',
           filterKey: 'events',
           category: 'Pembicara & Forum Industri',
-          title: 'Pembicara di Asosiasi of Chief Engineer',
-          organizer: 'Asosiasi of Chief Engineer',
-          locationDate: 'Forum & Sesi Berbagi Industri',
+          title: 'Speaker on Association of Chief Engineer (ACE), Jakarta, 2024',
+          organizer: 'Association of Chief Engineer (ACE)',
+          locationDate: 'Jakarta · 2024',
           summary:
-            'Berbagi wawasan dan pengalaman praktis sebagai pembicara pada kegiatan Asosiasi of Chief Engineer.',
-          imageUrl: '/assets/aistudio/Pembicara_di_Asosiasi_of_Chief_Engineer_9bad72c7.jpg',
-          imageAlt: 'Fatrian Rusydy menerima sertifikat pembicara di Asosiasi of Chief Engineer',
+            'Berbagi wawasan dan pengalaman praktis sebagai pembicara pada kegiatan Association of Chief Engineer (ACE) di Jakarta tahun 2024.',
+          imageUrl:
+            '/assets/aistudio/Speaker_on_Association_of_Chief_Engineer__ACE___Jakarta__2024_d40382ab.jfif',
+          imageAlt:
+            'Fatrian Rusydy sebagai pembicara di Association of Chief Engineer (ACE), Jakarta, 2024',
           imagePositionClass: 'object-[50%_15%]',
-          caption: 'Pembicara di Asosiasi of Chief Engineer',
+          caption: 'Speaker on Association of Chief Engineer (ACE), Jakarta, 2024',
         },
         {
           id: 'ipa-pdam-bekasi',
@@ -698,6 +700,102 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           imageAlt: 'Fatrian Rusydy bersama rekan di fasilitas IPA PDAM Kabupaten Bekasi',
           imagePositionClass: 'object-[50%_38%]',
           caption: 'Fasilitas IPA - PDAM di Kab Bekasi',
+        },
+        {
+          id: 'pak-slamet-nalco',
+          filterKey: 'industrial',
+          category: 'Kolaborasi & Rekan Lapangan',
+          title: 'with Pak Slamet, Project Supervisor at NALCO',
+          organizer: 'NALCO',
+          locationDate: 'Dokumentasi Lapangan',
+          summary:
+            'Dokumentasi lapangan bersama Pak Slamet, Project Supervisor di NALCO.',
+          imageUrl:
+            '/assets/aistudio/with_Pak_Slamet__Project_Supervisor_at_NALCO_b53908ef.jfif',
+          imageAlt: 'Fatrian Rusydy bersama Pak Slamet, Project Supervisor at NALCO',
+          imagePositionClass: 'object-[50%_46%]',
+          caption: 'with Pak Slamet, Project Supervisor at NALCO',
+        },
+        {
+          id: 'suez-gotesco-training',
+          filterKey: 'events',
+          category: 'Pelatihan & Edukasi Teknis',
+          title: 'Trainer for SUEZ Water Technologies & Solutions — GOTESCO Philippines',
+          organizer: 'SUEZ Water Technologies & Solutions · GOTESCO',
+          locationDate: 'Sesi Pelatihan Regional',
+          summary:
+            'Membawakan sesi pelatihan teknis teknologi pengolahan air sebagai trainer SUEZ Water Technologies and Solutions untuk tim GOTESCO Philippines.',
+          imageUrl:
+            '/assets/aistudio/As_a_trainer_for_Suez_Water_Technologies_and_Solutions_for_GOTESCO_Phillippines_4be3648f.jfif',
+          imageAlt:
+            'Fatrian Rusydy sebagai trainer SUEZ Water Technologies and Solutions untuk GOTESCO Philippines',
+          imagePositionClass: 'object-[50%_20%]',
+          caption:
+            'As a trainer for Suez Water Technologies and Solutions for GOTESCO Philippines',
+        },
+        {
+          id: 'post-mining-kaltim',
+          filterKey: 'industrial',
+          category: 'Pengolahan Air Industri & Pertambangan',
+          title:
+            'Containerized Water System — Post-Mining Activity, Kalimantan Timur',
+          organizer: 'Site Pertambangan Kalimantan Timur',
+          locationDate: 'Kalimantan Timur · Pascatambang',
+          summary:
+            'Kunjungan dan dokumentasi lapangan sistem pengolahan air terkontainerisasi (Containerized Water System) sebagai bagian dari aktivitas pascatambang di area tambang Kalimantan Timur.',
+          imageUrl:
+            '/assets/aistudio/Containerized_Water_System_as_part_of_Post-Mining_Activity_at_Mining_Site_at_Kalimantan_Timur_a11fd379.jfif',
+          imageAlt:
+            'Containerized Water System as part of Post-Mining Activity at Mining Site at Kalimantan Timur',
+          imagePositionClass: 'object-[50%_40%]',
+          caption:
+            'Containerized Water System as part of Post-Mining Activity at Mining Site at Kalimantan Timur',
+        },
+        {
+          id: 'suez-apac-presenter',
+          filterKey: 'events',
+          category: 'Pembicara & Presentasi Regional',
+          title: 'Presenter for SUEZ APAC Region',
+          organizer: 'SUEZ · APAC Region',
+          locationDate: 'Presentasi Teknis Regional',
+          summary:
+            'Membawakan presentasi teknis mengenai kontaminan air dan unit proses pengolahan air (ion exchange, reverse osmosis, activated carbon, hingga deaeration) untuk lingkup SUEZ APAC Region.',
+          imageUrl: '/assets/aistudio/Presenter_for_SUEZ_APAC_Region_29a695c3.jpg',
+          imageAlt: 'Fatrian Rusydy — Presenter for SUEZ APAC Region',
+          imagePositionClass: 'object-[50%_20%]',
+          caption: 'Presenter for SUEZ APAC Region',
+        },
+        {
+          id: 'usahid-green-tech',
+          filterKey: 'events',
+          category: 'Pembicara & Talk Show Kampus',
+          title:
+            'Speaker on Green Tech Revolution Innovating for a Sustainable Future at Usahid',
+          organizer: 'Engineering Fair · Universitas Sahid',
+          locationDate: 'Universitas Sahid · 2025',
+          summary:
+            'Menjadi pembicara pada talk show Engineering Fair dalam rangkaian Dies Natalis ke-37 Universitas Sahid bertema Green Tech Revolution: Innovating for a Sustainable Future.',
+          imageUrl:
+            '/assets/aistudio/Speaker_on_Green_Tech_Revolution_Innovating_for_a_Sustainable_Future_at_Usahid_60210eff.jfif',
+          imageAlt:
+            'Fatrian Rusydy — Speaker on Green Tech Revolution Innovating for a Sustainable Future at Usahid',
+          imagePositionClass: 'object-[50%_25%]',
+          caption:
+            'Speaker on Green Tech Revolution Innovating for a Sustainable Future at Usahid',
+        },
+        {
+          id: 'halal-bihalal-ia-itb',
+          filterKey: 'events',
+          category: 'Komunitas & Jejaring Alumni',
+          title: 'Halal bihalal IA ITB',
+          organizer: 'Ikatan Alumni ITB (IA ITB)',
+          locationDate: 'Jakarta · 2022',
+          summary:
+            'Dokumentasi silaturahmi dan jejaring bersama alumni pada acara Halal bihalal Ikatan Alumni ITB (IA ITB) di SMESCO, Jakarta.',
+          imageUrl: '/assets/aistudio/Halal_bihalal_IA_ITB_9570a9e1.jfif',
+          imageAlt: 'Fatrian Rusydy bersama rekan di acara Halal bihalal IA ITB',
+          imagePositionClass: 'object-[50%_30%]',
+          caption: 'Halal bihalal IA ITB',
         },
       ],
       lightboxClose: 'Tutup pratinjau',
@@ -1416,15 +1514,17 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           id: 'asosiasi-chief-engineer',
           filterKey: 'events',
           category: 'Speaker & Industry Forum',
-          title: 'Pembicara di Asosiasi of Chief Engineer',
-          organizer: 'Asosiasi of Chief Engineer',
-          locationDate: 'Industry Speaking Engagement',
+          title: 'Speaker on Association of Chief Engineer (ACE), Jakarta, 2024',
+          organizer: 'Association of Chief Engineer (ACE)',
+          locationDate: 'Jakarta · 2024',
           summary:
-            'Sharing practical insights and industry experience as a guest speaker for Asosiasi of Chief Engineer.',
-          imageUrl: '/assets/aistudio/Pembicara_di_Asosiasi_of_Chief_Engineer_9bad72c7.jpg',
-          imageAlt: 'Fatrian Rusydy receiving speaker certificate at Asosiasi of Chief Engineer',
+            'Sharing practical insights and industry experience as a guest speaker at the Association of Chief Engineer (ACE) event in Jakarta, 2024.',
+          imageUrl:
+            '/assets/aistudio/Speaker_on_Association_of_Chief_Engineer__ACE___Jakarta__2024_d40382ab.jfif',
+          imageAlt:
+            'Fatrian Rusydy speaking at the Association of Chief Engineer (ACE), Jakarta, 2024',
           imagePositionClass: 'object-[50%_15%]',
-          caption: 'Pembicara di Asosiasi of Chief Engineer',
+          caption: 'Speaker on Association of Chief Engineer (ACE), Jakarta, 2024',
         },
         {
           id: 'ipa-pdam-bekasi',
@@ -1439,6 +1539,102 @@ export const CONTENT: Record<Language, ContentDictionary> = {
           imageAlt: 'Fatrian Rusydy with colleagues at the PDAM IPA facility in Bekasi Regency',
           imagePositionClass: 'object-[50%_38%]',
           caption: 'Fasilitas IPA - PDAM di Kab Bekasi',
+        },
+        {
+          id: 'pak-slamet-nalco',
+          filterKey: 'industrial',
+          category: 'Field Collaboration',
+          title: 'with Pak Slamet, Project Supervisor at NALCO',
+          organizer: 'NALCO',
+          locationDate: 'Field Documentation',
+          summary:
+            'Field documentation alongside Pak Slamet, Project Supervisor at NALCO.',
+          imageUrl:
+            '/assets/aistudio/with_Pak_Slamet__Project_Supervisor_at_NALCO_b53908ef.jfif',
+          imageAlt: 'Fatrian Rusydy with Pak Slamet, Project Supervisor at NALCO',
+          imagePositionClass: 'object-[50%_46%]',
+          caption: 'with Pak Slamet, Project Supervisor at NALCO',
+        },
+        {
+          id: 'suez-gotesco-training',
+          filterKey: 'events',
+          category: 'Technical Training & Enablement',
+          title: 'Trainer for SUEZ Water Technologies & Solutions — GOTESCO Philippines',
+          organizer: 'SUEZ Water Technologies & Solutions · GOTESCO',
+          locationDate: 'Regional Training Session',
+          summary:
+            'Delivering industrial water treatment technical training as a trainer for SUEZ Water Technologies and Solutions for GOTESCO Philippines.',
+          imageUrl:
+            '/assets/aistudio/As_a_trainer_for_Suez_Water_Technologies_and_Solutions_for_GOTESCO_Phillippines_4be3648f.jfif',
+          imageAlt:
+            'Fatrian Rusydy training GOTESCO Philippines for SUEZ Water Technologies and Solutions',
+          imagePositionClass: 'object-[50%_20%]',
+          caption:
+            'As a trainer for Suez Water Technologies and Solutions for GOTESCO Philippines',
+        },
+        {
+          id: 'post-mining-kaltim',
+          filterKey: 'industrial',
+          category: 'Industrial & Mining Water Systems',
+          title:
+            'Containerized Water System — Post-Mining Activity, Kalimantan Timur',
+          organizer: 'East Kalimantan Mining Site',
+          locationDate: 'Kalimantan Timur · Post-Mining',
+          summary:
+            'Site visit and field documentation for a containerized water system supporting post-mining activities at a mining site in East Kalimantan.',
+          imageUrl:
+            '/assets/aistudio/Containerized_Water_System_as_part_of_Post-Mining_Activity_at_Mining_Site_at_Kalimantan_Timur_a11fd379.jfif',
+          imageAlt:
+            'Containerized Water System as part of Post-Mining Activity at Mining Site at Kalimantan Timur',
+          imagePositionClass: 'object-[50%_40%]',
+          caption:
+            'Containerized Water System as part of Post-Mining Activity at Mining Site at Kalimantan Timur',
+        },
+        {
+          id: 'suez-apac-presenter',
+          filterKey: 'events',
+          category: 'Regional Speaker & Technical Presentation',
+          title: 'Presenter for SUEZ APAC Region',
+          organizer: 'SUEZ · APAC Region',
+          locationDate: 'Regional Technical Presentation',
+          summary:
+            'Presenting water contaminants and treatment plant unit processes (ion exchange, reverse osmosis, activated carbon, evaporation, and deaeration) for the SUEZ APAC Region.',
+          imageUrl: '/assets/aistudio/Presenter_for_SUEZ_APAC_Region_29a695c3.jpg',
+          imageAlt: 'Fatrian Rusydy — Presenter for SUEZ APAC Region',
+          imagePositionClass: 'object-[50%_20%]',
+          caption: 'Presenter for SUEZ APAC Region',
+        },
+        {
+          id: 'usahid-green-tech',
+          filterKey: 'events',
+          category: 'Speaker & University Talk Show',
+          title:
+            'Speaker on Green Tech Revolution Innovating for a Sustainable Future at Usahid',
+          organizer: 'Engineering Fair · Universitas Sahid',
+          locationDate: 'Universitas Sahid · 2025',
+          summary:
+            'Guest speaker at the Engineering Fair talk show during Universitas Sahid’s 37th anniversary, themed Green Tech Revolution: Innovating for a Sustainable Future.',
+          imageUrl:
+            '/assets/aistudio/Speaker_on_Green_Tech_Revolution_Innovating_for_a_Sustainable_Future_at_Usahid_60210eff.jfif',
+          imageAlt:
+            'Fatrian Rusydy — Speaker on Green Tech Revolution Innovating for a Sustainable Future at Usahid',
+          imagePositionClass: 'object-[50%_25%]',
+          caption:
+            'Speaker on Green Tech Revolution Innovating for a Sustainable Future at Usahid',
+        },
+        {
+          id: 'halal-bihalal-ia-itb',
+          filterKey: 'events',
+          category: 'Community & Alumni Network',
+          title: 'Halal bihalal IA ITB',
+          organizer: 'Ikatan Alumni ITB (IA ITB)',
+          locationDate: 'Jakarta · 2022',
+          summary:
+            'Networking and gathering with fellow alumni at the Halal bihalal Ikatan Alumni ITB (IA ITB) event in SMESCO, Jakarta.',
+          imageUrl: '/assets/aistudio/Halal_bihalal_IA_ITB_9570a9e1.jfif',
+          imageAlt: 'Fatrian Rusydy with colleagues at Halal bihalal IA ITB',
+          imagePositionClass: 'object-[50%_30%]',
+          caption: 'Halal bihalal IA ITB',
         },
       ],
       lightboxClose: 'Close preview',

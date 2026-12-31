@@ -8,6 +8,7 @@ import { CONTENT, Language, PageRoute } from './data/content';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { CareerCredibilitySection } from './components/CareerCredibilitySection';
+import { HappyClientsSection } from './components/HappyClientsSection';
 import { RoadmapLeadSection } from './components/RoadmapLeadSection';
 import { NusawaterSection } from './components/NusawaterSection';
 import { MyStorySection } from './components/MyStorySection';
@@ -116,6 +117,8 @@ export default function App() {
               content={dict.credibility}
               onOpenAbout={() => handleNavigate('about')}
             />
+            {/* Happy Client Logo Marquee */}
+            <HappyClientsSection lang={lang} />
             {/* 3. Free Water Career Roadmap */}
             <RoadmapLeadSection lang={lang} content={dict.roadmap} />
             {/* 4. Nusawater Community */}
