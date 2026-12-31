@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 interface InstitutionLogoProps {
-  institutionKey: 'itb' | 'uopeople';
+  institutionKey: 'itb' | 'uopeople' | 'pmi';
   alt: string;
 }
 
@@ -12,7 +12,9 @@ export function InstitutionLogo({ institutionKey, alt }: InstitutionLogoProps) {
   const customUrl =
     institutionKey === 'itb'
       ? SITE_CONFIG.assets.itbLogoUrl
-      : SITE_CONFIG.assets.uopeopleLogoUrl;
+      : institutionKey === 'pmi'
+        ? SITE_CONFIG.assets.pmiLogoUrl
+        : SITE_CONFIG.assets.uopeopleLogoUrl;
 
   if (customUrl && !imgError) {
     return (

@@ -55,7 +55,7 @@ export interface CareerEntry {
 
 export interface CredentialEntry {
   type: 'education' | 'certification';
-  logoKey?: 'itb' | 'uopeople';
+  logoKey?: 'itb' | 'uopeople' | 'pmi';
   category: string;
   institution: string;
   title: string;
@@ -1124,6 +1124,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
         {
           type: 'certification',
+          logoKey: 'pmi',
           category: 'Sertifikasi Profesional',
           institution: 'Project Management',
           title: 'Project Management Professional (PMP)',
@@ -1963,6 +1964,7 @@ export const CONTENT: Record<Language, ContentDictionary> = {
         },
         {
           type: 'certification',
+          logoKey: 'pmi',
           category: 'Professional Credential',
           institution: 'Project Management',
           title: 'Project Management Professional (PMP)',

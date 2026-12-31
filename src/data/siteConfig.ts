@@ -39,6 +39,8 @@ export const SITE_CONFIG = {
     itbLogoUrl: '/assets/aistudio/image_1f2e615d.png' as string | null,
     /** Uploaded official University of the People logo */
     uopeopleLogoUrl: '/assets/aistudio/image_3d589bf1.png' as string | null,
+    /** Uploaded official PMI logo for Project Management credential */
+    pmiLogoUrl: '/assets/aistudio/image_e174f1fb.png' as string | null,
     /** Extracted career logos from LinkedIn Experience */
     niraLogoUrl: '/assets/logos/logo-nira.png',
     idwaLogoUrl: '/assets/logos/logo-idwa.png',
